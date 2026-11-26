@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jmarlim.github.io/sitemap.xml
