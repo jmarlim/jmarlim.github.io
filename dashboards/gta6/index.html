@@ -1,0 +1,793 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="en" data-mode="hybrid" data-eff="hybrid">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GTA VI Scorecard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+/* theme before paint: every visit opens in Hybrid (light page, dark cards) */
+(function(){var m='hybrid';var r=document.documentElement;r.setAttribute('data-mode',m);r.setAttribute('data-eff',m)})();
+</script>
+<style>
+/*
+VOICE: business scorecard, newspaper-graphics standard, findings as headings.
+IDEA: a 16:9 launch-night board in Vice-City sunset colours.
+PICTURE: original sunset-coast illustration on Overview; one chart per finding.
+COLOUR and TYPE: night violet ground, sunset orange = GTA VI (focus), teal = comparison, pink = other series. IBM Plex.
+LAYOUT: fixed 1600x1000 (16:10) stage scaled to fit on tablet and desktop, fluid portrait under 640px; left rail holds pages then filters; header, tabs + filters, KPI row, recommendation, three cards, footer.
+*/
+:root{--paper:#14061F;--card:#1E0B31;--deep:#0B0314;--head:#0B0213;--side:#2A1145;--line:#3B1D5E;--ink:#FFF4EC;--muted:#CDB0DA;
+--accent:#FF5FA2;--uk:#FF9F43;--eu:#4FD1C5;--gold:#FFC857;--hl:#FFC857;--s2:#B07CFF;--s3:#7A8CFF;--phase:#2C1150;--phase2:#3A1765;
+--good:#4FD1C5;--warn:#FFC857;--bad:#FF5F6D;--page:#07020D;--gray:#B9B6BF;--sky1:#2A0B4A;--sky2:#C2306F;--sky3:#FF8A3D}
+[data-eff=light]{--paper:#FFF3EA;--card:#FFFFFF;--deep:#2A0E3D;--head:#FFE3D2;--side:#FCE6EF;--line:#EECBD8;--ink:#2A0E3D;--muted:#6E4562;
+--accent:#C92A70;--uk:#D9650F;--eu:#0F8A80;--gold:#B87D00;--hl:#9A5300;--s2:#7438C9;--s3:#4152BE;--phase:#FBE4EE;--phase2:#FFE9D6;
+--good:#0F8A80;--warn:#B87D00;--bad:#C8323F;--page:#EFDCCF;--gray:#5C5A61}
+/* Hybrid: header, rail and footer stay dark; the content area turns light; the top KPI cards stay dark */
+[data-eff=hybrid] main,[data-eff=hybrid] .cardscope{--paper:#FFF3EA;--card:#FFFFFF;--deep:#2A0E3D;--head:#FFE3D2;--side:#FCE6EF;--line:#EECBD8;--ink:#2A0E3D;--muted:#6E4562;
+--accent:#C92A70;--uk:#D9650F;--eu:#0F8A80;--gold:#B87D00;--hl:#9A5300;--s2:#7438C9;--s3:#4152BE;--phase:#FBE4EE;--phase2:#FFE9D6;
+--good:#0F8A80;--warn:#B87D00;--bad:#C8323F;--gray:#5C5A61;color:var(--ink)}
+[data-eff=hybrid] main{background:var(--paper)}
+[data-eff=hybrid]{--head:#140720;--card:#22103A;--side:#22103A;--line:#3B1D5E;--frame-violet:#220B3A}
+[data-eff=hybrid] main .kpi{background:color-mix(in srgb,var(--card) 90%,transparent)}
+[data-eff=hybrid] main :is(.card,.pin,.step) :is(h2,h3,h4){color:var(--frame-violet)}
+[data-eff=hybrid] main .kpi{--paper:#14061F;--card:#1E0B31;--deep:#0B0314;--head:#0B0213;--side:#2A1145;--line:#3B1D5E;--ink:#FFF4EC;--muted:#CDB0DA;
+--accent:#FF5FA2;--uk:#FF9F43;--eu:#4FD1C5;--gold:#FFC857;--hl:#FFC857;--s2:#B07CFF;--s3:#7A8CFF;--phase:#2C1150;--phase2:#3A1765;
+--good:#4FD1C5;--warn:#FFC857;--bad:#FF5F6D;--gray:#B9B6BF;color:var(--ink)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+a{color:var(--accent)}
+body{min-height:100vh;display:grid;align-content:center}
+body.fluid{display:block}
+.frame{position:relative;margin:0 auto;overflow:hidden;border-radius:18px;box-shadow:0 18px 50px -18px rgba(40,8,40,.45),0 0 0 1px var(--line)}
+body.fluid .frame{border-radius:0;box-shadow:none}
+.stage{width:1600px;height:1000px;transform-origin:0 0;display:grid;grid-template-rows:116px 1fr 40px;background:var(--paper);position:relative;overflow:hidden}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:0 40px;background:var(--head);border-bottom:1px solid var(--line);
+background-image:linear-gradient(90deg,var(--head) 55%,color-mix(in srgb,var(--sky2) 22%,var(--head)))}
+.ctx{font:500 12px "IBM Plex Mono",monospace;color:var(--muted)}
+.ctx b{color:var(--hl);font-weight:500}
+h1{margin:4px 0 0;font:700 34px/1.12 "IBM Plex Sans Condensed",sans-serif;letter-spacing:-.2px;text-wrap:wrap;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hd>div:first-child{min-width:0;flex:1}
+#title .gv{color:var(--uk);letter-spacing:.01em}#title .gs{color:var(--muted)}
+.ctrls{display:flex;gap:12px;align-items:center;flex:none}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--card)}
+.seg button{border:0;background:none;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:600;color:var(--muted);min-height:32px}
+.seg button[aria-pressed=true]{background:var(--uk);color:#1A0710}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 16px;font-size:13px;font-weight:600;min-height:36px}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#1A0710}
+.bar{display:flex;align-items:center;gap:14px;padding:0 32px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tabs{display:flex;gap:4px;margin-right:auto}
+.tabs button{border:0;background:none;padding:14px 14px;font-weight:600;font-size:15px;color:var(--muted);border-bottom:3px solid transparent}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--uk)}
+.flt{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+.chip{border:1px solid var(--line);background:none;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:600;color:var(--ink);min-height:30px}
+.chip:hover{border-color:var(--uk)}
+.asel{font:600 13px 'IBM Plex Sans',sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--uk);border-radius:999px;padding:5px 10px;min-height:32px}
+.pill{border:1px solid var(--uk);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:600;background:none;color:var(--uk);min-height:30px}
+.pill[aria-pressed=true]{background:var(--uk);color:#1A0710}
+main{padding:28px 40px 26px;display:grid;gap:20px;grid-template-rows:auto auto 1fr;overflow:hidden}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.kh{display:flex;align-items:center;gap:12px;height:40px}
+.icw{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--uk) 12%,transparent)}
+.kb{display:flex;align-items:center;justify-content:space-between;gap:12px;height:40px}
+.kpi .ic{width:24px;height:24px;display:block}
+.kpi .lb{font-size:15px;color:var(--ink);font-weight:700;line-height:1.25;min-width:0}
+.ban{font:700 34px/1 "IBM Plex Sans Condensed",sans-serif;color:var(--uk);white-space:nowrap}
+.ban small{font:600 14px "IBM Plex Sans",sans-serif;color:var(--muted);margin-left:4px}
+.kpi .sp{flex:none;height:36px;width:104px}
+
+.kpi .mini{display:grid;gap:8px;align-content:start}
+.mr{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"l v" "b b";gap:3px 8px;align-items:center;font-size:12.5px;color:var(--muted)}
+.mr .ml{grid-area:l;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mr.on{color:var(--ink);font-weight:600}
+.mr .mt{grid-area:b;height:8px;background:var(--phase);border-radius:5px;overflow:hidden}.mr .mt i{display:block;height:100%;border-radius:5px}
+.mr .mv{grid-area:v;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.kpi p{margin:0;font-size:13px;line-height:1.45;color:var(--ink)}
+.kpi p b,.txt b{color:var(--hl)}
+.rec{display:flex;gap:16px;align-items:center;background:color-mix(in srgb,var(--gold) 14%,var(--card));border:1px solid color-mix(in srgb,var(--gold) 45%,var(--line));border-radius:14px;padding:14px 20px;font-size:14px}
+.rec.info{background:color-mix(in srgb,var(--s3) 8%,var(--card));border:1px solid color-mix(in srgb,var(--s3) 30%,var(--line));border-left:4px solid var(--s3);align-items:center}.rec.info .ii{width:20px;height:20px;flex:none;color:var(--s3)}.rec.info b{color:var(--ink)}
+.rec .tag{font:500 11px "IBM Plex Mono",monospace;background:var(--gold);color:#1A0710;padding:3px 8px;border-radius:6px;flex:none}
+.grid{display:grid;gap:20px;grid-template-columns:var(--cols,1.3fr 1fr 1fr);min-height:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px;display:flex;flex-direction:column;min-height:0;position:relative}
+.card h3{margin:0;font:700 18px/1.2 "IBM Plex Sans Condensed",sans-serif;text-wrap:balance}
+.card .un{font-size:12px;color:var(--muted);margin:4px 0 12px}
+.fig{position:relative;flex:1;min-height:150px}.fig>canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
+.about{font-size:12px;color:var(--gray);margin-top:12px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.about .ab{border:0;background:none;padding:0;color:var(--gray);font-weight:600;font-size:12px;text-decoration:underline dotted}
+.about .ab:hover{color:var(--ink)}
+.src{display:none;font:500 12px "IBM Plex Sans",sans-serif;color:var(--gray)}
+.showsrc .src{display:inline}.src a{color:var(--gray);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--gray) 45%,transparent);text-underline-offset:2px}.src a:hover{color:var(--ink)}
+.hero{padding:0;overflow:hidden}
+.hero svg{width:100%;height:100%;display:block}
+.hero .cap{position:absolute;left:16px;bottom:12px;right:16px;font-size:12px;color:#FFE9DA;text-shadow:0 1px 2px #0008}
+.hero .big{position:absolute;left:20px;top:16px;color:#FFF4EC;text-shadow:0 2px 10px #0009}
+.hero .big b{display:block;font:700 56px/1 "IBM Plex Sans Condensed",sans-serif;color:#FFD38A}
+.hero .big span{font-size:15px;font-weight:600}
+.list{display:grid;gap:8px;margin:4px 0 0;padding:0;list-style:none;overflow:auto}
+.list li{display:grid;grid-template-columns:86px 1fr;gap:12px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
+.list li:last-child{border:0}
+.list .n{font:700 22px/1 "IBM Plex Sans Condensed",sans-serif;color:var(--uk)}
+.list .go{border:0;background:none;padding:0;color:var(--accent);font-weight:600;font-size:12px}
+.mrow{display:grid;grid-template-columns:130px 1fr 70px;gap:10px;align-items:center;font-size:13px;margin:3px 0}
+.mrow .tr{height:14px;background:var(--phase);border-radius:7px;overflow:hidden}
+.mrow .fl{height:100%;border-radius:7px}
+.mrow .v{text-align:right;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sub{font:600 13px "IBM Plex Sans",sans-serif;color:var(--muted);margin:6px 0 1px}
+.att{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-height:0;margin-top:6px}
+.ag{display:flex;flex-direction:column;gap:3px;padding-top:9px;border-top:1px solid var(--line)}
+.ag:first-child{border-top:0;padding-top:0}
+.agk{font:600 11px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--uk)}
+.agt{font:600 13px "IBM Plex Sans",sans-serif;color:var(--muted)}
+.ag .mrow{margin:1px 0}
+.gl{border-bottom:1px dotted var(--muted);cursor:help}
+.ln{cursor:pointer;border-bottom:2px solid color-mix(in srgb,var(--hl) 50%,transparent)}
+footer{display:flex;align-items:center;gap:20px;white-space:nowrap;padding:0 40px;font-size:12px;color:var(--muted);background:var(--head);border-top:1px solid var(--line)}
+footer .disc{overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto;cursor:help}footer>span:not(.disc){flex:none}
+footer .pn{margin-left:auto;font-family:"IBM Plex Mono",monospace}
+.stage{grid-template-columns:248px minmax(0,1fr)}
+.hd,footer{grid-column:1/3}
+main{grid-column:2;grid-row:2}
+.rail{grid-column:1;grid-row:2;background:var(--head);border-right:2px solid var(--line);padding:22px 22px;display:flex;flex-direction:column;gap:12px;overflow:auto}
+.rh{font:700 16px "IBM Plex Sans Condensed",sans-serif;color:var(--ink)}
+.fg{display:flex;flex-direction:column;gap:6px}
+.fl{font-size:12px;font-weight:600;color:var(--muted)}.fl.gl{align-self:flex-start}
+.rail .seg{display:flex;width:100%}.rail .seg button{flex:1;padding:6px 4px;font-size:12px;white-space:nowrap}
+.rail .asel{width:100%}
+.rail hr{border:0;border-top:1px solid var(--line);margin:0;width:100%}
+.rail hr.sep{border-top:2px solid var(--uk);opacity:.6;margin:4px 0}
+.rail .tabs{flex-direction:column;gap:2px;margin:0}
+.rail .tabs button{text-align:left;padding:7px 12px;font-size:17px;border:0;border-left:4px solid transparent;border-radius:0 10px 10px 0;min-height:36px}
+.rail .tabs button[aria-selected=true]{border-left-color:var(--uk);background:var(--card);color:var(--ink)}
+.rail .tabs button:hover{color:var(--ink)}
+.navsep{margin:6px 0 2px;padding-top:10px;border-top:1px dashed var(--line)}.navsep span{font-size:11.5px;font-weight:600;color:var(--muted);padding-left:12px}
+.rail .tabs .navhow{display:flex;align-items:center;gap:8px;font-size:15px}.navhow svg{width:17px;height:17px;flex:none}
+.fluid .navsep{display:none}
+.vw{display:flex;flex-wrap:wrap;gap:6px}
+.row2{display:flex;gap:6px}.row2 .chip{flex:1}
+.rail .pill{width:100%}
+.fluid .rail{border-right:0;border-bottom:2px solid var(--line);padding:14px 16px}
+.fluid .rail .tabs{flex-direction:row;overflow-x:auto;gap:4px}.fluid .rail .tabs button{border-left:0;border-bottom:3px solid transparent;border-radius:8px 8px 0 0;padding:8px 12px;flex:none}.fluid .rail .tabs button[aria-selected=true]{border-bottom-color:var(--uk)}
+.fluid h1{white-space:normal;text-wrap:balance;font-size:24px}
+.fluid .ctrls{flex:1 1 100%}.fluid .ctrls .seg button{padding:6px 9px}.fluid .ctrls .btn{padding:7px 12px}
+.fluid .rec{flex-direction:column;align-items:flex-start;gap:6px}
+.fluid body,.fluid{display:block}
+.fluid .rail .fg{max-width:420px}
+main.howpage{grid-template-rows:auto minmax(0,1fr)}
+.howg{display:grid;grid-template-rows:auto minmax(0,1fr);gap:20px;min-height:0}
+.hstats{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 4px}.hstats span{font-size:12.5px;padding:4px 12px;border-radius:999px;background:color-mix(in srgb,var(--uk) 10%,var(--card));color:var(--ink)}.hstats b{color:var(--uk)}
+.howb .card{min-height:0}
+.flow{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;counter-reset:s}
+.fs{position:relative;background:color-mix(in srgb,var(--uk) 6%,var(--card));border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.fs:not(:last-child)::after{content:"";position:absolute;right:-15px;top:34px;width:12px;height:12px;border-top:3px solid var(--uk);border-right:3px solid var(--uk);transform:rotate(45deg)}
+.fn{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.fb{width:28px;height:28px;border-radius:50%;background:var(--uk);color:#fff;display:grid;place-items:center;font:700 14px "IBM Plex Sans",sans-serif;flex:none}
+.fi{width:36px;height:36px;color:var(--uk);display:grid;place-items:center}.fi svg{width:30px;height:30px}
+.fs h3{margin:0 0 6px;font:700 17px/1.2 "IBM Plex Sans Condensed",sans-serif}
+.fs p{margin:0;font-size:13.5px;line-height:1.5}
+.fs .fe{margin-top:8px;font-size:12px;color:var(--muted)}
+.howb{display:grid;grid-template-columns:1.6fr 1fr;gap:20px;min-height:0}
+.sgs{display:grid;gap:8px;overflow:auto}
+.sg{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:start;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.sg:last-child{border:0}
+.sh{display:flex;flex-direction:column;gap:2px}.sh b{font-size:14px}.sh span{font-size:12px;color:var(--muted);line-height:1.35}
+.sl{display:flex;flex-wrap:wrap;gap:6px}
+.sl a,.sl span{font-size:12px;padding:3px 9px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink);background:var(--card)}
+.sl a:hover{border-color:var(--uk);color:var(--uk)}
+.notes{list-style:none;margin:0;padding:0;display:grid;gap:10px;overflow:auto}
+.notes li{display:grid;gap:2px;font-size:13.5px;line-height:1.45}.notes b{font-size:14px}
+.viewseg button:disabled,#viewSeg button:disabled{opacity:.45;cursor:not-allowed}
+.fluid .flow{grid-template-columns:minmax(0,1fr);gap:22px}
+.fluid .fs:not(:last-child)::after{right:auto;left:30px;top:auto;bottom:-17px;transform:rotate(135deg)}
+.fluid .howb{grid-template-columns:minmax(0,1fr)}
+.fluid .sg{grid-template-columns:minmax(0,1fr)}
+.chap{display:flex;flex-direction:column;gap:2px;margin:26px 0 12px;padding-left:14px;border-left:4px solid var(--uk)}
+.chap:first-child{margin-top:4px}.chap span{font:600 12px "IBM Plex Sans",sans-serif;color:var(--muted);text-transform:none}
+.chap b{font:700 26px/1.15 "IBM Plex Sans Condensed",sans-serif;color:var(--ink)}
+.steps .step{margin-bottom:28vh}.steps .step.fin{margin-bottom:12vh}
+.pch{font:600 12px "IBM Plex Sans",sans-serif;color:var(--uk);margin-bottom:2px}
+.dots{flex-wrap:wrap}.dots .dsep{width:10px;display:inline-block}
+main.storym{grid-template-rows:minmax(0,1fr)!important}
+.srows{position:relative;display:grid;grid-auto-rows:calc(50% - 10px);gap:20px;overflow:auto;scroll-snap-type:y mandatory;scroll-behavior:smooth;min-height:0;padding-right:4px}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:0;min-height:0;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:border-color .3s}
+.srow .step{margin:0!important;opacity:1;display:flex;flex-direction:column;justify-content:center;padding:22px 26px}
+.srow.on{border-color:var(--uk)}
+.srow .step{background:none;border:0;border-radius:0}
+.srow .pin{background:none;border:0;border-radius:0;border-left:1px solid var(--line)}
+.srow .step .k{font:600 12px "IBM Plex Sans",sans-serif;color:var(--uk)}
+.srow .step h2{font-size:26px;margin:6px 0 10px}.srow .step p{font-size:16px}
+.srow .sn{margin-top:10px;font-size:12.5px;color:var(--gray)}
+.srow .pin{min-height:0}
+.srow.end{grid-template-columns:minmax(0,1fr)}.srow.end .step{align-items:flex-start}
+.fluid .srows{display:block;overflow:visible}.fluid .srow{grid-template-columns:minmax(0,1fr);margin-bottom:16px}.fluid .srow .pin{height:300px;border-left:0;border-top:1px solid var(--line)}
+/* story */
+.story{display:grid;grid-template-columns:540px 1fr;gap:28px;min-height:0;grid-row:1/4}
+.steps{overflow:auto;padding:0 8px 0 0;scroll-behavior:smooth;position:relative}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:0 0 46vh;opacity:.7;transition:opacity .3s,border-color .3s}
+.step:first-child{margin-top:8px}
+.step.on{opacity:1;border-color:var(--uk)}
+.step .k{font:500 11px "IBM Plex Mono",monospace;color:var(--hl)}
+.step h2{margin:4px 0 8px;font:700 24px/1.15 "IBM Plex Sans Condensed",sans-serif;text-wrap:balance}
+.step p{margin:0 0 8px;font-size:16px}
+.pin{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px;display:flex;flex-direction:column;min-height:0}
+.pin h3{margin:0;font:700 20px/1.2 "IBM Plex Sans Condensed",sans-serif}
+.dots{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:12px;color:var(--muted)}
+.dots button{width:14px;height:14px;border-radius:50%;border:2px solid var(--uk);background:none;padding:0}
+.dots button[aria-current=true]{background:var(--uk)}
+/* ask */
+.ask{position:absolute;top:116px;right:0;bottom:40px;width:460px;background:var(--side);border-left:1px solid var(--line);padding:18px 20px;z-index:5;display:flex;flex-direction:column;gap:10px;box-shadow:-12px 0 30px #0005}
+.ask[hidden]{display:none}
+.ask h2{margin:0;font:700 22px "IBM Plex Sans Condensed",sans-serif}
+.ask .qs{display:flex;flex-direction:column;gap:6px}
+.ask .qs button{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;font-size:14px}
+.ask select,.ask input{width:100%;font:16px "IBM Plex Sans",sans-serif;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+.ans{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;overflow:auto;flex:1}
+.ans .how{margin-top:8px;font-size:12px;color:var(--muted)}
+#tip{position:fixed;z-index:50;max-width:300px;background:var(--deep);color:#FFF4EC;border:1px solid var(--uk);border-radius:10px;padding:8px 11px;font-size:13px;line-height:1.4;pointer-events:none;opacity:0;transition:opacity .12s}
+#tip.on{opacity:1}#tip.lk{pointer-events:auto}#tip .tl{display:flex;flex-direction:column;gap:4px;margin-top:7px;padding-top:6px;border-top:1px solid #FFFFFF22}#tip a{color:#FFC857;font-weight:600;text-decoration:underline}#tip b{display:block;color:#FFC857}#tip i{display:block;font-style:normal;color:#CDB0DA;font-size:11px;margin-top:3px}
+/* fluid layout below 900px */
+.fluid .frame{width:auto!important;height:auto!important}
+.fluid .stage{width:auto;height:auto;transform:none!important;display:block}
+.fluid .hd{flex-wrap:wrap;padding:14px 16px;gap:10px}
+.fluid h1{font-size:22px}
+.fluid .ctrls{flex-wrap:wrap}
+.fluid .bar{flex-wrap:wrap;white-space:normal;padding:8px 16px;gap:8px}
+.fluid .tabs{width:100%;overflow-x:auto}
+.fluid .flt{flex-wrap:wrap}
+.fluid main{padding:12px 16px;display:block}
+.fluid main>*{margin-bottom:12px}
+.fluid .kpis{grid-template-columns:minmax(0,1fr)}
+.fluid .grid{grid-template-columns:minmax(0,1fr)}
+.fluid .fig{min-height:280px}
+.fluid .hero{min-height:300px}
+.fluid .story{display:flex;flex-direction:column-reverse}
+.fluid .pin{position:sticky;top:0;z-index:2;height:340px}
+.fluid .steps{overflow:visible}
+.fluid .step{margin-bottom:40vh}
+.fluid footer{flex-wrap:wrap;white-space:normal;padding:12px 16px}
+.fluid .ask{position:fixed;top:0;bottom:0;width:100%}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.hstats{align-items:center}.databtn{margin-left:auto;min-height:32px;padding:4px 16px}
+.dlg{width:min(1240px,calc(100vw - 32px));height:min(820px,calc(100dvh - 32px));max-width:none;max-height:none;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);overflow:hidden}
+.dlg::backdrop{background:#07020DCC}
+.dlg[open]{display:flex;flex-direction:column}
+.dh{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.dh h2{margin:0;font:700 22px/1.2 "IBM Plex Sans Condensed",sans-serif;flex:1 1 auto}
+.dh label{font-size:13px;color:var(--muted);display:inline-flex;gap:8px;align-items:center}
+.dh select,.dh input{font:500 14px "IBM Plex Sans",sans-serif;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:7px 10px;min-height:38px;max-width:100%}
+.dh .btn{display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)}.dh .btn.gold{color:#1A0710}
+[data-eff=light] .btn.gold,[data-eff=light] .dh .btn.gold,.howpage .databtn{color:#fff}[data-eff=dark] .howpage .databtn{color:#1A0710}
+.dbk{flex-basis:100%;height:0}.dmsg{flex-basis:100%;margin:0;font-size:13px;color:var(--muted)}
+.dt{flex:1;overflow:auto}.dt table{border-collapse:collapse;width:100%;font-size:13px}
+.dt th{position:sticky;top:0;background:var(--side);text-align:left;padding:9px 12px;white-space:nowrap}
+.dt td{padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}.dt .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.dt td.nw{white-space:nowrap}
+.dt td.nt{min-width:220px}
+.fluid .databtn{margin-left:0}
+</style>
+</head>
+<body>
+<div class="frame" id="frame"><div class="stage" id="stage">
+<header class="hd">
+  <div><div class="ctx"><a href="../../index.html#portfolio" style="color:var(--hl)">← Back to portfolio</a> · GTA VI Scorecard · Fan-Made · As of <b id="asofTxt">Nov 25, 2026</b> · Public Reports</div><h1 id="title">Loading…</h1></div>
+  <div class="ctrls">
+    <div class="seg" id="viewSeg" role="group" aria-label="View"><button data-v="dash">Dashboard</button><button data-v="story">Story</button></div>
+    <div class="seg" id="modeSeg" role="group" aria-label="Theme"><button data-m="hybrid" data-tt="Dark frame and KPI cards, light content area">Hybrid</button><button data-m="light">Light</button><button data-m="dark">Dark</button></div>
+    <button class="btn gold" id="askBtn" aria-expanded="false">Ask the Data</button>
+  </div>
+</header>
+<aside class="rail" aria-label="Navigation and filters">
+  <div class="rh">Navigation</div>
+  <nav class="tabs" role="tablist" id="tabs" aria-label="Navigation" aria-orientation="vertical"></nav>
+  <hr class="sep">
+  <div class="rh">Filters</div>
+  <div class="fg"><label class="fl" for="asof">As Of</label><select id="asof" class="asel" data-tt="Pick a daily snapshot. Data was collected from Nov 25 to Dec 18, 2026; the last day is shown by default."></select></div>
+  <div class="fg"><span class="fl gl" tabindex="0" data-tb="Sales Estimate" data-tt="Take-Two has not published unit sales yet, so copy counts come from two research firms. Pick one: it drives every copies figure, chart and answer. Official revenue ($3.79B) is not affected." data-tr="Both are third-party estimates">Sales Estimate</span><div class="seg" id="srcSeg"><button data-s="st" data-tb="Sensor Tower" data-tt="Market-intelligence firm that estimates app and game sales and engagement from consumer panels and store data. Launch-weekend estimate (Nov 19–22): 47.8M copies, the higher of the two. Also the source for launch-day copies and rival player counts." data-tr="Estimate · reported Nov 25 via Forbes Middle East" data-url="https://forbesmiddleeast.com/consumer/entertainment/gta-vi-sold-47-million-copies-by-end-of-launch-weekendand-siphoned-players-from-call-of-duty-fortnite-1" data-un="Sensor Tower">Sensor Tower</button><button data-s="al" data-tb="Alinea Analytics" data-tt="Games-market research firm that publishes sales estimates for console and PC titles. Launch-weekend estimate (Nov 19–22): 44.9M copies of sell-through (copies that reached buyers, not stock in shops), about $4B in consumer spending, 75.1% on PS5." data-tr="Estimate · reported Nov 24 via Yahoo Finance" data-url="https://finance.yahoo.com/media-advertising/articles/gta-vi-launch-weekend-sales-190418068.html" data-un="Alinea Analytics">Alinea</button></div></div>
+  <div class="fg"><span class="fl gl" tabindex="0" data-tb="Twitch Count" data-tt="Two trackers logged GTA VI's Twitch peak on launch day, about 16,000 viewers apart. Pick one: it drives the Twitch figures and the viewers chart. The all-platform peak (7.92M) comes from Streams Charts either way." data-tr="Peak concurrent viewers, Nov 18">Twitch Count</span><div class="seg" id="twSeg"><button data-t="sc" data-tb="Streams Charts" data-tt="Livestream analytics service that tracks live viewers across Twitch, YouTube, Kick and other platforms. Twitch peak: 3.31M concurrent viewers, the platform's all-time record for a game." data-tr="Market data · Nov 19" data-url="https://streamscharts.com/news/gta-6-streaming-records" data-un="Streams Charts">Streams Charts</button><button data-t="sg" data-tb="SullyGnome" data-tt="Twitch-only statistics site that logs viewer and channel numbers over time. Twitch peak: 3,293,515 concurrent viewers, an early reading taken during the regional rollout that narrowly beat Fortnite's 3,291,525." data-tr="Market data · reported Nov 19 via Dot Esports" data-url="https://dotesports.com/gta/news/gta-6-twitch-viewership-record" data-un="SullyGnome via Dot Esports">SullyGnome</button></div></div>
+  <hr>
+  <div class="fg"><span class="fl">Recommended Views</span><div class="vw" id="views"><button class="chip" data-go="market-dash" data-tt="Stock, guidance and analyst views">Investor</button>
+    <button class="chip" data-go="buzz-dash" data-tt="Engagement: live viewing, player shifts and search interest">Gamer</button>
+    <button class="chip" data-go="overview-story" data-tt="Four-step story of launch week">Launch Story</button></div></div>
+  <hr>
+  <div class="fg"><button class="pill" id="srcPill" aria-pressed="false" data-tt="Show the source under every chart">Show Sources</button><div class="row2"><button class="chip" id="reset">Reset</button><button class="chip" id="copy">Copy Link</button></div></div>
+</aside>
+<main id="main"></main>
+<footer><span class="disc" data-tb="About this data" data-tt="Figures come from public reports; each tooltip gives its date and source. Estimates are third-party and not confirmed by Take-Two. Fan-made analysis, not affiliated with Rockstar Games or Take-Two. Not investment advice.">Public reports · estimates unconfirmed by Take-Two · fan-made, not affiliated with Rockstar · not investment advice</span>
+<span>BI Developer: <a href="https://www.linkedin.com/in/jemarlim/">Jenil Mar Lim</a></span><span id="snapN"></span><span class="pn" id="pn"></span></footer>
+<aside class="ask" id="ask" hidden aria-label="Ask the data">
+  <div style="display:flex;justify-content:space-between;align-items:center"><h2>Ask the Data</h2><button class="chip" id="askClose">Close</button></div>
+  <div class="seg" id="askSeg"><button data-a="common" aria-pressed="true">Common</button><button data-a="build" aria-pressed="false">Build</button><button data-a="type" aria-pressed="false">Type</button></div>
+  <div id="askBody"></div>
+  <div class="ans" id="ans" aria-live="polite">Pick a question. Answers come from this page's dataset, worked out in your browser.</div>
+</aside>
+</div></div>
+<dialog class="dlg" id="dlg" aria-labelledby="dlgT">
+  <div class="dh"><h2 id="dlgT">The dataset</h2><button type="button" class="btn" id="dClose">Close</button><span class="dbk"></span>
+    <label>Show <select id="dDay"></select></label>
+    <label>Search <input id="dQ" type="search" placeholder="e.g. copies, Alinea, stock" autocomplete="off"></label>
+    <button type="button" class="btn gold" id="dCsv">Download CSV</button>
+    <a class="btn" id="dXls" href="data/gta6-scorecard-data.xlsx" download>Download Excel (all days)</a>
+    <p class="dmsg" id="dMsg" aria-live="polite"></p></div>
+  <div class="dt" id="dT" tabindex="0" aria-label="Dataset table"></div>
+</dialog>
+<div id="tip" role="tooltip"></div>
+
+<script src="lib/chart.umd.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let D=[],CH=[],HOT=null,obs=null,SNAPS=[];
+const PAGES=['overview','sales','market','buzz','how'],PN={overview:'Overview',sales:'Sales',market:'Market',buzz:'Engagement',how:'How It Works'};
+const S={page:'overview',view:'dash',src:'st',tw:'sc',showSrc:false,mode:'hybrid',step:0,asof:''};
+const store=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},load=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const tokProbe=(()=>{const d=document.createElement('div');d.className='cardscope';d.hidden=true;document.body.appendChild(d);return d})();
+const tok=n=>getComputedStyle(tokProbe).getPropertyValue('--'+n).trim();
+const alpha=(hex,a)=>{const h=hex.replace('#','');const n=parseInt(h.length===3?h.split('').map(c=>c+c).join(''):h,16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`};
+
+/* ---------- data ---------- */
+const row=(m,s)=>D.find(r=>r.m===m&&(!s||r.s===s));
+const val=(m,s)=>{const r=row(m,s);return r?r.v:NaN};
+const SRC={st:'Sensor Tower',al:'Alinea Analytics'},TW={sc:'Streams Charts',sg:'SullyGnome'};
+const f1=v=>(+v).toFixed(1).replace(/\.0$/,''),f2=v=>(+v).toFixed(2);
+function F(){ /* every figure the page shows, recomputed from the filters */
+  const wk=val('Launch-weekend copies',SRC[S.src]),day1=val('Pre-order + first-day revenue'),gv=val('GTA V first-day revenue');
+  const P=priceS(),c18=val('TTWO close',"Fox Business"),dip=P.v[P.v.length-1],dipD=P.d[P.d.length-1],hi=val('TTWO July high'),tg=val('Median price target');
+  const all=val('Peak viewers, all platforms'),tw=val('Peak viewers, Twitch',TW[S.tw]),vb=val('VALORANT beta peak viewers');
+  return {pre:Math.max(...D.filter(r=>r.m==='Pre-order copies').map(r=>r.v)),c16:val('TTWO close','BigGo Finance'),wkS:val('Launch-weekend copies','Sensor Tower'),wkA:val('Launch-weekend copies','Alinea Analytics'),P,dipD,wk,day1,gv,x:day1/gv,c18,dip,hi,tg,dipPct:(dip-c18)/c18*100,offHi:(dip-hi)/hi*100,up:(tg-dip)/dip*100,all,tw,vb,vx:all/vb,
+    d1c:val('Copies sold')&&D.filter(r=>r.m==='Copies sold').slice(-1)[0].v,ps5:val('PS5 copies'),xb:val('Xbox Series copies'),
+    ps5s:val('PS5 share of units'),own:val('Share of console owners who bought'),
+    ytd:val('TTWO year-to-date change'),hrs:val('Hours watched, launch week'),cod:val('Call of Duty daily players change'),fn:val('Fortnite daily players change'),
+    dd:val('DoorDash orders vs week before'),ue:val('Uber Eats orders vs week before'),gl:val('FY27 net bookings guidance low'),gh:val('FY27 net bookings guidance high'),
+    buy:val('Analysts rating buy'),t20:val('TTWO 20-session change'),n20:val('Nasdaq-100 20-session change'),yt:val('Peak viewers, YouTube'),kick:val('Peak viewers, Kick'),
+    gt:val('Google Trends: GTA 6'),gc:val('Google Trends: crypto'),mc:val('Metacritic score')};
+}
+const ttR=r=>r?`data-tb="${esc(r.m)}" data-tt="${esc(r.v+' '+r.u+(r.n?' · '+r.n:''))}" data-tr="${esc(r.t+' · '+r.s+(r.d?' · '+r.d:''))}" data-url="${esc(r.url||'')}" data-un="${esc(r.s)}"`:'';
+const ttRow=(m,s)=>ttR(row(m,s));
+
+/* ---------- glossary ---------- */
+const G={'sell-through':'Copies that reached buyers, not stock shipped to shops.','concurrent viewers':'People watching live streams at the same moment.',
+'net bookings':"Take-Two's main sales measure: what customers committed to spend in the period.",'install base':'Consoles already owned by players.',
+'sell the news':'Traders buy ahead of an expected event and sell once it happens, even if it goes well.','daily players':'Daily active players, estimated from app and console panels.'};
+const gl=(t,s)=>`<span class="gl" data-tb="${esc(t)}" data-tt="${esc(G[t])}">${s||t}</span>`;
+const ln=(id,s,t)=>`<b class="ln" data-ann="${id}"${t?` data-tt="${esc(t)}"`:''}>${s}</b>`;
+
+/* ---------- icons (original) ---------- */
+const IC={
+pad:`<svg class="ic" viewBox="0 0 40 40"><rect x="3" y="11" width="34" height="19" rx="9.5" fill="var(--uk)"/><rect x="9" y="18.5" width="9" height="3" rx="1" fill="var(--paper)"/><rect x="12" y="15.5" width="3" height="9" rx="1" fill="var(--paper)"/><circle cx="27" cy="17" r="2.2" fill="var(--paper)"/><circle cx="31" cy="21.5" r="2.2" fill="var(--paper)"/></svg>`,
+coin:`<svg class="ic" viewBox="0 0 40 40"><ellipse cx="20" cy="27" rx="14" ry="6" fill="var(--gold)"/><rect x="6" y="15" width="28" height="12" fill="var(--gold)"/><ellipse cx="20" cy="15" rx="14" ry="6" fill="var(--uk)"/><text x="20" y="19" text-anchor="middle" font-size="9" font-weight="700" fill="var(--paper)">$</text></svg>`,
+live:`<svg class="ic" viewBox="0 0 40 40"><rect x="4" y="9" width="32" height="21" rx="4" fill="var(--accent)"/><path d="M17 14.5v10l8.5-5z" fill="var(--paper)"/><rect x="13" y="32" width="14" height="3" rx="1.5" fill="var(--accent)"/></svg>`,
+stock:`<svg class="ic" viewBox="0 0 40 40"><path d="M5 31 L14 20 L21 25 L34 9" stroke="var(--eu)" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 9h7v7" stroke="var(--eu)" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`};
+
+/* ---------- sparklines ---------- */
+function spark(vals,labs,unit,kind,sel){
+  const W=120,H=44,p=5,mn=Math.min(0,...vals),mx=Math.max(...vals),sx=i=>p+i*(W-2*p)/Math.max(1,vals.length-1),sy=v=>H-p-(v-mn)/(mx-mn||1)*(H-2*p);
+  if(kind==='bar'){const mx2=Math.max(...vals.map(Math.abs))||1,fmt=v=>unit==='$'?'$'+v:unit==='%'?f1(v)+'%':unit==='% lost'?'−'+f1(v)+'%':f1(v)+'M',si=sel??0;
+    return `<div class="mini">${vals.map((v,i)=>`<div class="mr${i===si?' on':''}" data-tb="${esc(labs[i])}" data-tt="${esc(fmt(v)+(unit.startsWith('M')?' '+unit.slice(2):''))}"><span class="ml">${esc(labs[i])}</span><span class="mt"><i style="width:${Math.max(3,Math.abs(v)/mx2*100)}%;background:${v<0||unit==='% lost'?'var(--bad)':i===si?'var(--uk)':'var(--eu)'}"></i></span><span class="mv">${esc(fmt(v))}</span></div>`).join('')}</div>`}
+  const pts=vals.map((v,i)=>`${sx(i)},${sy(v)}`).join(' ');
+  return `<svg class="sp" viewBox="0 0 ${W} ${H}"><polyline points="${pts}" fill="none" stroke="var(--uk)" stroke-width="2.5" stroke-linejoin="round"/>${vals.map((v,i)=>`<circle cx="${sx(i)}" cy="${sy(v)}" r="${i===vals.length-1?4:3}" fill="${i===vals.length-1?'var(--gold)':'var(--uk)'}" data-tb="${esc(labs[i])}" data-tt="${esc(f2(v).replace(/\.?0+$/,'')+' '+unit)}"/>`).join('')}</svg>`;
+}
+const KDEF={"Day‑one Revenue": "What Take-Two says GTA VI earned from pre-orders plus its first day on sale (Nov 19), in US dollars. The only official sales figure so far.", "Launch‑weekend Copies": "Copies that reached players from launch on Nov 19 to the end of Sunday Nov 22, pre-orders included. A third-party estimate: switch the tracker under Sales estimate.", "Peak Live Viewers": "The most people watching GTA VI live streams at the same moment, added up across Twitch, YouTube and Kick, during the launch-day rollout (Nov 18).", "Take‑Two Share Price": "The latest price of one share of Take-Two Interactive (Nasdaq: TTWO), Rockstar's parent company, in US dollars.", "Launch‑day Copies": "Copies sold by the evening of launch day (Nov 19), pre-orders included. Sensor Tower estimate.", "After Four Days": "Copies that reached players in the first four days (Nov 19–22), pre-orders included. A third-party estimate: switch the tracker under Sales estimate.", "PS5 Share of Copies": "Share of launch-weekend copies bought on PlayStation 5; the rest were on Xbox Series. There is no PC version yet. Alinea estimate.", "Console Owners Who Bought": "Share of people who own a PS5 or an Xbox Series who bought GTA VI within its first four days. Alinea estimate.", "Close Before Launch": "Take-Two's closing share price on Nov 18, the last full trading day before launch and the day reviews came out.", "Latest Price": "The most recent Take-Two share price in this snapshot. During collection, each daily run added the latest closing price it could confirm.", "Year to Date": "How much Take-Two's share price has changed since the start of 2026 (reading from Nov 19).", "Median Analyst Target": "The middle value of the share prices Wall Street analysts expect Take-Two to reach (The Motley Fool, Nov 19). Not investment advice.", "Hours Watched": "Total hours people spent watching GTA VI live streams in launch week, across Twitch, YouTube and Kick.", "Twitch Peak": "The most people watching GTA VI on Twitch at the same moment. Two trackers counted it: switch under Twitch count.", "Call of Duty Players": "Change in Call of Duty's daily active players over GTA VI's launch weekend, compared with before. Sensor Tower estimate."};
+Object.assign(KDEF,{"Days of History":"How many daily snapshots are saved, from Nov 25 to Dec 18, 2026. Pick any of them with the As of filter.","Numbers Tracked":"How many separate figures are in the selected snapshot, from sales and share prices to viewer counts.","Sources Used":"How many different reports and data services those figures come from. Each one is listed below with a link.","Last Refresh":"When the final automatic update ran."});
+const kdef=lb=>KDEF[lb]||KDEF[lb.split(' (')[0]]||'';
+const kpi=(ic,lb,ban,u,sp,txt,tt)=>{const line=sp.startsWith('<svg');return `<div class="kpi" ${tt||''}><div class="kh"><span class="icw">${IC[ic]}</span><div class="lb"><span class="gl" tabindex="0" data-tb="${esc(lb)}" data-tt="${esc(kdef(lb))}" data-tr="Hover the number for its source and report link">${lb}</span></div></div><div class="kb"><div class="ban">${ban}<small>${u}</small></div>${line?sp:''}</div>${line?'':sp}<p class="txt">${txt}</p></div>`};
+
+/* ---------- series ---------- */
+function cum(){const rs=D.filter(r=>r.d&&(['Pre-order copies','Copies sold','Total copies sold'].includes(r.m)||(r.m==='Launch-weekend copies'&&r.s===SRC[S.src])));
+  rs.sort((a,b)=>a.d===b.d?a.v-b.v:(a.d<b.d?-1:1));const last=m=>rs.map(r=>r.m).lastIndexOf(m);
+  return {labels:rs.map(r=>r.lab||short(r.d)),v:rs.map(r=>r.v),src:rs.map(r=>r.s),iPre:Math.max(0,last('Pre-order copies')),iDay:Math.max(0,last('Copies sold')),iEnd:rs.length-1}}
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const short=d=>d?MON[+d.slice(5,7)-1]+' '+(+d.slice(8,10)):'n/a';
+function priceS(){const rs=D.filter(r=>r.c==='Stock'&&r.u==='$'&&r.d&&/^TTWO (close|open|intraday|after)/.test(r.m)),k=r=>r.d+(/open/.test(r.m)?0:/close/.test(r.m)?2:1);
+  rs.sort((a,b)=>k(a)<k(b)?-1:1);const opens=new Set(rs.filter(r=>/open/.test(r.m)).map(r=>r.d));
+  const labels=rs.map(r=>short(r.d)+(/open/.test(r.m)?' open':/intraday/.test(r.m)?' intraday':opens.has(r.d)&&/close/.test(r.m)?' close':''));
+  const v=rs.map(r=>r.v),d=rs.map(r=>r.d);return {rows:rs,labels,v,d,row:rs[rs.length-1],i18:Math.max(0,rs.findIndex(r=>r.d==='2026-11-18'&&/close/.test(r.m))),iOpen:Math.max(0,rs.findIndex(r=>/open/.test(r.m)))}}
+
+/* ---------- chart specs ---------- */
+function spec(key,f,call){
+  const uk=tok('uk'),eu=tok('eu'),ac=tok('accent'),mu=tok('muted'),li=tok('line'),ink=tok('ink'),gold=tok('gold'),bad=tok('bad'),good=tok('good');
+  const ax={grid:{color:alpha(li.startsWith('#')?li:'#888888',.6)},ticks:{color:mu,font:{size:12,family:"'IBM Plex Sans', system-ui, sans-serif"}},border:{color:li}};
+  const base={responsive:true,maintainAspectRatio:false,animation:{duration:500},layout:{padding:{top:14,right:24}},
+    plugins:{legend:{display:false},tooltip:{backgroundColor:tok('deep'),borderColor:uk,borderWidth:1,titleColor:'#FFC857',bodyColor:'#FFF4EC',padding:10}},
+    scales:{x:{...ax},y:{...ax,beginAtZero:true}}};
+  const lab=(u,d=1)=>({callbacks:{label:c=>' '+(+c.parsed[c.chart.options.indexAxis==='y'?'x':'y']).toFixed(d)+' '+u}});
+  let c;
+  if(key==='rev'){c={type:'bar',data:{labels:['GTA VI day one (official)','GTA VI first 4 days (Alinea est.)','GTA V day one (2013)'],
+    datasets:[{data:[f.day1,val('Launch-weekend revenue'),f.gv],backgroundColor:[uk,alpha(uk,.45),eu],borderRadius:8,maxBarThickness:90}]},
+    options:{...base,plugins:{...base.plugins,tooltip:{...base.plugins.tooltip,...lab('$B',2)}},scales:{x:{...ax,ticks:{...ax.ticks,callback(v){const l=this.getLabelForValue(v);return l.split(' (')[0]}}},y:{...ax,beginAtZero:true,title:{display:true,text:'Revenue, $ billion',color:mu}}}}};
+    c.call=call||[{id:'r1',ds:0,i:0,t:'$3.79B, a record across all media',dx:40,dy:-6},{id:'r2',ds:0,i:2,t:f1(f.x)+'× GTA V',dx:-150,dy:-60}];}
+  if(key==='cum'){const s=cum();c={type:'line',data:{labels:s.labels,datasets:[{data:s.v,borderColor:uk,backgroundColor:alpha(uk,.18),fill:true,tension:.3,pointRadius:5,pointBackgroundColor:uk,borderWidth:3,
+    segment:{borderDash:x=>s.src[x.p1DataIndex]!==s.src[x.p0DataIndex]?[6,5]:undefined}}]},
+    options:{...base,plugins:{...base.plugins,tooltip:{...base.plugins.tooltip,...lab('M copies',2),callbacks:{...lab('M copies',2).callbacks,afterLabel:x=>' '+s.src[x.dataIndex]}}},
+      scales:{x:ax,y:{...ax,beginAtZero:true,title:{display:true,text:'Copies sold, millions (cumulative)',color:mu}}}}};
+    c.call=call||[{id:'c1',ds:0,i:s.iDay,t:f1(s.v[s.iDay])+'M by launch evening',dx:-230,dy:-10},{id:'c2',ds:0,i:s.iEnd,t:f1(s.v[s.iEnd])+'M by '+s.labels[s.iEnd],dx:-170,dy:30}];}
+  if(key==='plat'){c={type:'bar',data:{labels:['PS5','Xbox Series'],datasets:[{data:[f.ps5,f.xb],backgroundColor:[uk,ac],borderRadius:8,maxBarThickness:46}]},
+    options:{...base,indexAxis:'y',plugins:{...base.plugins,tooltip:{...base.plugins.tooltip,...lab('M copies')}},scales:{x:{...ax,beginAtZero:true,title:{display:true,text:'Launch-weekend copies, millions (Alinea)',color:mu}},y:{...ax,grid:{display:false},ticks:{...ax.ticks,padding:40}}}}};c.icons=['tall','box'];
+    c.call=call||[{id:'p1',ds:0,i:0,t:f1(f.ps5s)+'% on PS5',dx:-150,dy:40}];}
+  if(key==='price'){c={type:'line',data:{labels:f.P.labels,datasets:[
+    {data:f.P.v,borderColor:uk,pointBackgroundColor:uk,pointRadius:5,borderWidth:3,tension:.25},
+    {data:f.P.v.map(()=>f.hi),borderColor:eu,borderDash:[6,5],pointRadius:0,pointHoverRadius:0,pointHitRadius:0,borderWidth:2,endLabel:'July high $'+f.hi},
+    {data:f.P.v.map(()=>f.tg),borderColor:gold,borderDash:[2,4],pointRadius:0,pointHoverRadius:0,pointHitRadius:0,borderWidth:2,endLabel:'Median target $'+f.tg}]},
+    options:{...base,layout:{padding:{top:14,right:24}},plugins:{...base.plugins,tooltip:{...base.plugins.tooltip,filter:x=>x.datasetIndex===0,callbacks:{title:x=>{const r=f.P.rows[x[0].dataIndex];return x[0].label+(r&&r.d?' · '+r.d:'')},label:x=>' TTWO $'+(+x.parsed.y).toFixed(2),afterLabel:x=>{const r=f.P.rows[x.dataIndex];return r?[' '+r.s+(r.n?' · '+r.n:''),' '+(x.dataIndex>0?((x.parsed.y-f.P.v[x.dataIndex-1])/f.P.v[x.dataIndex-1]*100>=0?'+':'')+((x.parsed.y-f.P.v[x.dataIndex-1])/f.P.v[x.dataIndex-1]*100).toFixed(1)+'% vs previous point':'First point')]:''},footer:()=>['July high $'+f.hi+' · median target $'+f.tg]}}},
+      scales:{x:ax,y:{...ax,beginAtZero:false,min:190,max:300,title:{display:true,text:'TTWO share price, $',color:mu}}}}};
+    c.call=call||[{id:'m1',ds:0,i:f.P.i18,t:'+6.22% as reviews landed',dx:-60,dy:-58},{id:'m2',ds:0,i:f.P.v.length-1,t:'$'+f.dip+' on '+short(f.dipD),dx:-150,dy:40}];}
+  if(key==='rel'){c={type:'bar',data:{labels:['Take-Two (TTWO)','Nasdaq-100'],datasets:[{data:[f.t20,f.n20],backgroundColor:[uk,eu],borderRadius:8,maxBarThickness:80}]},
+    options:{...base,plugins:{...base.plugins,tooltip:{...base.plugins.tooltip,...lab('%')}},scales:{x:{...ax,grid:{display:false}},y:{...ax,title:{display:true,text:'Change over 20 sessions before launch, %',color:mu}}}}};
+    c.call=call||[{id:'q1',ds:0,i:0,t:'14-point gap',dx:50,dy:20}];}
+  if(key==='view'){const l=['All platforms','Twitch ('+TW[S.tw]+')','YouTube','VALORANT record (2020)','Kick'],v=[f.all,f.tw,f.yt,f.vb,f.kick];
+    c={type:'bar',data:{labels:l,datasets:[{data:v,backgroundColor:[uk,ac,ac,eu,ac],borderRadius:7,maxBarThickness:34}]},
+    options:{...base,indexAxis:'y',plugins:{...base.plugins,tooltip:{...base.plugins.tooltip,...lab('M viewers',2)}},scales:{x:{...ax,beginAtZero:true,title:{display:true,text:'Peak concurrent viewers, millions',color:mu}},y:{...ax,grid:{display:false}}}}};
+    c.call=call||[{id:'v1',ds:0,i:0,t:f1(f.vx)+'× the old launch record',dx:-260,dy:30}];}
+  if(key==='rivals'){const l=['DoorDash orders','Uber Eats orders','Fortnite daily players','Call of Duty daily players'],v=[f.dd,f.ue,f.fn,f.cod];
+    c={type:'bar',data:{labels:l,datasets:[{data:v,backgroundColor:v.map(x=>x>0?good:bad),borderRadius:7,maxBarThickness:34}]},
+    options:{...base,indexAxis:'y',plugins:{...base.plugins,tooltip:{...base.plugins.tooltip,...lab('%',0)}},scales:{x:{...ax,min:-60,max:50,title:{display:true,text:'Change during launch, % (Sensor Tower est.)',color:mu}},y:{...ax,grid:{display:false}}}}};
+    c.call=call||[{id:'w1',ds:0,i:3,t:'CoD lost almost half',dx:40,dy:-36}];}
+  return c;
+}
+/* callouts + end labels plugin */
+const callPlug={id:'call',afterDatasetsDraw(ch){
+  const cs=ch.config._call||[],x=ch.ctx;
+  for(const ds of ch.data.datasets){if(!ds.endLabel)continue;const m=ch.getDatasetMeta(ch.data.datasets.indexOf(ds)),p=m.data[m.data.length-1];if(!p)continue;
+    x.save();x.font="600 12px 'IBM Plex Sans', system-ui, sans-serif";x.fillStyle=ds.borderColor;x.textAlign='right';x.fillText(ds.endLabel,p.x,p.y-7);x.restore()}
+  for(const c of cs){const m=ch.getDatasetMeta(c.ds),el=m&&m.data[c.i];if(!el)continue;
+    const hz=ch.options.indexAxis==='y',px=el.x,py=hz?el.y:el.y;const hot=HOT===c.id,fade=HOT&&!hot;
+    x.save();x.globalAlpha=fade?.2:1;x.font="600 13px 'IBM Plex Sans', system-ui, sans-serif";
+    const tw=x.measureText(c.t).width+18,bx=Math.max(4,Math.min(ch.width-tw-4,px+c.dx)),by=Math.max(4,Math.min(ch.height-30,py+c.dy)),gold=tok('gold');
+    x.strokeStyle=gold;x.lineWidth=hot?4:2;x.beginPath();const sx=bx+tw/2,sy=by+(py>by?26:0);x.moveTo(sx,sy);
+    x.quadraticCurveTo(sx+(px-sx)*.1,py,px+(sx<px?-9:9),py);x.stroke();
+    x.beginPath();x.arc(px,py,hot?12:9,0,Math.PI*2);x.stroke();
+    x.fillStyle=alpha(gold,hot?1:.6);x.beginPath();x.roundRect(bx,by,tw,26,7);x.fill();x.fillStyle='#1A0710';x.fillText(c.t,bx+9,by+18);x.restore()}
+}};
+/* original generic console glyphs (not brand logos) drawn beside the platform labels */
+const iconPlug={id:'icons',afterDraw(ch){const kinds=ch.config._icons;if(!kinds)return;const x=ch.ctx,y=ch.scales.y,cx=ch.chartArea.left-22,col=tok('muted'),bg=tok('card');
+  kinds.forEach((k,i)=>{const py=y.getPixelForTick(i);if(py==null)return;x.save();x.fillStyle=col;x.strokeStyle=bg;x.lineWidth=2;x.beginPath();
+    if(k==='tall'){x.roundRect(cx-7,py-15,14,30,[7,7,3,3]);x.fill();x.beginPath();x.moveTo(cx,py-11);x.lineTo(cx,py+11);x.stroke();x.fillRect(cx-10,py+13,20,3)}
+    else{x.roundRect(cx-13,py-11,26,22,4);x.fill();x.fillStyle=bg;x.beginPath();x.arc(cx,py-3,4,0,Math.PI*2);x.fill();x.fillRect(cx-8,py+5,16,2)}
+    x.restore()})}};
+function chart(canvas,key,f,call){if(window.Chart)Chart.defaults.font.family="'IBM Plex Sans', system-ui, sans-serif";const c=spec(key,f,call);if(!c||!window.Chart)return;c.options.interaction=c.type==='line'?{mode:'index',intersect:false}:{mode:'nearest',intersect:false,axis:c.options.indexAxis==='y'?'y':'x'};c.options.plugins.tooltip.footerColor='#CDB0DA';c.options.plugins.tooltip.footerFont={weight:'500',size:11};c.plugins=[callPlug,iconPlug];const ch=new Chart(canvas,c);ch.config._call=c.call;ch.config._icons=c.icons;CH.push(ch);return ch}
+function redrawAll(){CH.forEach(c=>c.draw())}
+
+/* ---------- pages ---------- */
+const LINKS={'Take-Two via Variety':'https://variety.com/2026/gaming/news/gta-6-sales-billions-first-day-1236954198/',
+'Alinea via Yahoo Finance':'https://finance.yahoo.com/media-advertising/articles/gta-vi-launch-weekend-sales-190418068.html',
+'Deadline':'https://deadline.com/2026/11/gta6-first-day-sales-4-billion-1237230465/',
+'BigGo':'https://finance.biggo.com/news/e2c6277a-f9e7-4cf0-98ae-15a4ad3943f3','BigGo Finance':'https://finance.biggo.com/news/e2c6277a-f9e7-4cf0-98ae-15a4ad3943f3',
+'Sensor Tower via iGameMag':'https://igamemag.com/gta-6-sales/','Sensor Tower':'https://forbesmiddleeast.com/consumer/entertainment/gta-vi-sold-47-million-copies-by-end-of-launch-weekendand-siphoned-players-from-call-of-duty-fortnite-1',
+'Alinea Analytics':'https://finance.yahoo.com/media-advertising/articles/gta-vi-launch-weekend-sales-190418068.html','Alinea':'https://finance.yahoo.com/media-advertising/articles/gta-vi-launch-weekend-sales-190418068.html',
+'Alinea Analytics via TechPowerUp':'https://www.techpowerup.com/355144/gta-vi-launch-weekend-sees-nearly-45-million-copies-sold',
+'Tradeview':'https://www.tradeviewmarkets.com/en/surfs-up/stocks/gta-6-stock/','Fox Business':'https://www.foxbusiness.com/markets/take-two-stock-jumps-over-6-rockstars-long-awaited-gta-vi-arrives-after-13-year-wait',
+'TradingView':'https://www.tradingview.com/symbols/NASDAQ-TTWO/','Benzinga':'https://www.benzinga.com/markets/equities/26/11/63516298/take-two-stock-under-renewed-pressure-as-investors-sell-the-news-on-gta-vi-success',
+'Take-Two 8-K':'https://www.sec.gov/Archives/edgar/data/0000946581/000162828026072175/ttwo2q27earningsrelease.htm','The Motley Fool':'https://www.fool.com/investing/2026/11/19/should-you-buy-take-two-interactive-after-gta-vi-release/',
+'Streams Charts':'https://streamscharts.com/specials/gta6','SullyGnome via Dot Esports':'https://dotesports.com/gta/news/gta-6-twitch-viewership-record',
+'Sensor Tower via Forbes Middle East and Shane the Gamer':'https://www.shanethegamer.com/news/gta-6-sales-launch-weekend-47-million-copies/',
+'The Crypto Times':'https://www.cryptotimes.io/2026/06/23/gta-6-beats-crypto-in-google-trends-what-is-happening-right-now/','Yahoo Finance':'https://finance.yahoo.com/markets/stocks/articles/gta-6-lives-99-score-235722971.html'};
+/* the latest url seen in the data for a source wins, so new daily rows link to their own report */
+const srcLinks=t=>String(t).split(' · ').map(n=>{n=n.trim();const r=[...D].reverse().find(x=>x.s===n&&x.url);const u=(r&&r.url)||LINKS[n];return /^https:\/\//.test(u||'')?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`:esc(n)}).join(' · ');
+const card=(h,u,key,about,src,extra='')=>`<section class="card"><h3>${h}</h3><div class="un">${u}</div><div class="fig"><canvas data-key="${key}" role="img" aria-label="${esc(h)}"></canvas></div><div class="about"><button class="ab" data-tt="${esc(about)}" data-tb="About This Chart" data-src="${esc(src)}">About This Chart</button><span class="src">${srcLinks(src)}</span>${extra}</div></section>`;
+const mrow=(l,v,w,c,tt)=>`<div class="mrow" ${tt||''}><span>${l}</span><div class="tr"><div class="fl" style="width:${Math.max(2,Math.min(100,w))}%;background:${c}"></div></div><span class="v">${v}</span></div>`;
+const TITLE={overview:f=>`The Biggest Launch in Entertainment: $${f.day1}B on Day One, ${f1(f.x)}× GTA V’s Launch Day`,
+ sales:f=>`Sold About ${f1(f.wk)}M Copies in Four Days, with Three in Four on PS5`,
+ market:f=>`Beat the Hype, but Take‑Two’s Stock Slipped to $${f.dip} by ${short(f.dipD)}`,
+ buzz:f=>`Streams Hit ${f2(f.all)}M Live Viewers as Rivals Lost Players`,
+ how:f=>`How This Scorecard Is Made, From News Reports to Your Screen`};
+function hero(f){
+  const palms=[[70,300,1],[150,320,.8],[520,290,1.1],[470,330,.75]];
+  return `<section class="card hero" style="padding:0"><svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Original illustration of a sunset coast with palm trees and a city skyline">
+  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A0B4A"/><stop offset=".55" stop-color="#C2306F"/><stop offset="1" stop-color="#FF8A3D"/></linearGradient>
+  <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE08A"/><stop offset="1" stop-color="#FF5F8A"/></linearGradient>
+  <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5B1E7A"/><stop offset="1" stop-color="#12052A"/></linearGradient>
+  <g id="frond"><path d="M0 0 C 20 -14 46 -12 62 4 C 44 -2 22 0 0 0Z" fill="#12041F"/></g>
+  <clipPath id="sunc"><circle cx="300" cy="250" r="110"/></clipPath></defs>
+  <rect width="600" height="420" fill="url(#sky)"/>
+  <g clip-path="url(#sunc)"><rect x="180" y="130" width="240" height="130" fill="url(#sun)"/>${[0,1,2,3,4].map(i=>`<rect x="180" y="${200+i*12}" width="240" height="${3+i*1.4}" fill="#C2306F"/>`).join('')}</g>
+  <g fill="#3A0F55">${[[20,40],[48,62],[80,30],[104,84],[140,52],[168,70],[400,58],[426,96],[462,44],[490,74],[520,36],[552,64]].map(([x,h],i)=>`<rect x="${x}" y="${262-h}" width="${22+(i%3)*6}" height="${h}"/>`).join('')}</g>
+  <g fill="#FFC857" opacity=".7">${[[110,200],[116,212],[434,180],[440,196],[470,232],[528,240]].map(([x,y])=>`<rect x="${x}" y="${y}" width="3" height="4"/>`).join('')}</g>
+  <rect y="262" width="600" height="158" fill="url(#sea)"/>
+  ${[0,1,2,3,4,5].map(i=>`<rect x="${250-i*10}" y="${272+i*16}" width="${100+i*20}" height="3" rx="1.5" fill="#FF8A3D" opacity="${.7-i*.1}"/>`).join('')}
+  <path d="M0 360 C 120 340 220 372 340 362 C 450 352 520 372 600 360 V420 H0Z" fill="#0B0314"/>
+  ${palms.map(([x,y,s])=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 70 C 6 30 14 0 30 -60" stroke="#12041F" stroke-width="9" fill="none" stroke-linecap="round"/>
+   <g transform="translate(30 -60)">${[-150,-110,-60,-20,20,60].map(r=>`<use href="#frond" transform="rotate(${r})"/>`).join('')}</g></g>`).join('')}
+  </svg>
+  <div class="big"><b>$${f.day1}B</b><span>day one, official · ${gl('sell-through','Sell-through')} est. ${f1(f.wk)}M copies by Nov 22</span></div>
+  <div class="cap">Original illustration, not official artwork.</div></section>`;
+}
+function dash(p,f){
+  if(p==='how')return how(f);
+  const sp={rev:spark([1.65,1.84,2.36,f.day1],['Nov 18 midday (est.)','Nov 19 am (est.)','Nov 19 pm (est.)','Day one incl. pre-orders (official)'],'$B'),
+    cum:spark(cum().v,cum().labels,'M copies'),price:spark(f.P.v,f.P.labels,'$'),
+    view:spark([f.kick,f.yt,f.tw,f.all],['Kick','YouTube','Twitch','All platforms'],'M viewers')};
+  let k='',rec='',g='',cols='1.3fr 1fr 1fr';
+  if(p==='overview'){
+    k=kpi('coin','Day‑one Revenue','$'+f.day1,'B',sp.rev,`Pre-orders plus day one, ${ln('r1','official')}. That is ${ln('r2',f1(f.x)+'×')} GTA V's $${f.gv}B in 2013.`,ttRow('Pre-order + first-day revenue'))
+     +kpi('pad','Launch‑weekend Copies',f1(f.wk),'M',sp.cum,`${SRC[S.src]} estimate, Nov 19–22. Take-Two has not confirmed a unit count.`,ttRow('Launch-weekend copies',SRC[S.src]))
+     +kpi('live','Peak Live Viewers',f2(f.all),'M',sp.view,`Across Twitch, YouTube and Kick: <b>${f1(f.vx)}×</b> the old launch record.`,ttRow('Peak viewers, all platforms'))
+     +kpi('stock','Take‑Two Share Price','$'+f.dip,'',sp.price,`${short(f.dipD)}: <b>${f1(f.dipPct)}%</b> from the Nov 18 close; <b>${f.ytd}%</b> this year (Nov 19).`,ttR(f.P.row));
+    rec=`GTA VI brought in $${f.day1} billion from pre-orders and its first day, which Take-Two calls the biggest launch in entertainment history. Investors had already bet on a hit, so the share price rose before launch and then slipped. The next big moment is Take-Two's next earnings report, when it should share how many copies it sold.`;
+    g=hero(f)+card(`Day one alone made ${f1(f.x)}× GTA V's record`,'Revenue, $ billion','rev','Official figure covers pre-orders plus first-day sales (Take-Two, Nov 20). The four-day figure is a third-party estimate of consumer spending.','Take-Two via Variety · Alinea via Yahoo Finance · Deadline')
+     +`<section class="card"><h3>Five things launch week showed</h3><div class="un">Hover a number for its source</div><ul class="list">
+      <li><span class="n" ${ttRow('Pre-order + first-day revenue')}>$${f.day1}B</span><span>Official day-one take, beating any film's opening. <button class="go" data-go="sales-dash">Sales</button></span></li>
+      <li><span class="n" ${ttRow('Copies sold')}>24.6M</span><span>Copies by launch-day evening, three times GTA V's pace (Sensor Tower).</span></li>
+      <li><span class="n" ${ttRow('Metacritic score')}>${f.mc}</span><span>Early Metacritic score across 114 reviews, which lifted the stock 6% the day before.</span></li>
+      <li><span class="n" ${ttRow('Call of Duty daily players change')}>${f.cod}%</span><span>Call of Duty's daily players over launch weekend. <button class="go" data-go="buzz-dash">Engagement</button></span></li>
+      <li><span class="n" ${ttRow('TTWO year-to-date change')}>${f.ytd}%</span><span>Take-Two's year to date after traders ${gl('sell the news','sold the news')}. <button class="go" data-go="market-dash">Market</button></span></li></ul></section>`;
+    cols='1.25fr 1fr 1fr';
+  }
+  if(p==='sales'){
+    k=kpi('pad','Launch‑day Copies',f1(f.d1c),'M',spark([f.pre,f.d1c],['Pre-orders by Nov 16','By launch evening'],'M copies','bar',1),`By the evening of Nov 19, pre-orders included (${ln('c1','Sensor Tower')}).`,ttRow('Copies sold'))
+     +kpi('pad','After Four Days',f1(f.wk),'M',spark([47.8,44.9],['Sensor Tower','Alinea'],'M copies','bar',S.src==='st'?0:1),`${ln('c2',SRC[S.src])} estimate. The two trackers differ by <b>${f1(47.8-44.9)}M</b>.`,ttRow('Launch-weekend copies',SRC[S.src]))
+     +kpi('pad','PS5 Share of Copies',f1(f.ps5s),'%',spark([f.ps5,f.xb],['PS5','Xbox Series'],'M copies','bar'),`${ln('p1',f1(f.ps5)+'M')} on PS5, <b>${f1(f.xb)}M</b> on Xbox (Alinea).`,ttRow('PS5 copies'))
+     +kpi('coin','Console Owners Who Bought','~'+f.own,'%',spark([f.own,100-f.own],['Bought GTA VI','Did not yet'],'%','bar'),`Of each platform's ${gl('install base')}, within four days.`,ttRow('Share of console owners who bought'));
+    rec=`About ${Math.round(Math.min(f.wkA,f.wkS))} to ${Math.round(Math.max(f.wkA,f.wkS))} million copies sold in the first four days. Two research firms count sales and their numbers differ a little. Most buyers got the game in the first three days. Take-Two hasn't shared its own count yet.`;
+    g=card('Most buyers arrived in the first 72 hours','Copies sold, millions, cumulative','cum','Pre-order points come from a third-party tracker (BigGo), launch-day points from Sensor Tower, and the last point from the estimate chosen in the filter. Dashed segment: different method.','BigGo · Sensor Tower via iGameMag · '+SRC[S.src])
+     +card('Three in four copies were on PS5','Launch-weekend copies, millions','plat','Alinea Analytics estimate, Nov 19–22. PC is not out yet.','Alinea Analytics via TechPowerUp')
+     +card("Official revenue runs ahead of the trackers'",'$ billion','rev',"Take-Two's official figure includes pre-orders; the tracker's launch-day estimate covers sell-through only.",'Take-Two via Variety · Alinea · Deadline');
+    cols='1.4fr 1fr 1fr';
+  }
+  if(p==='market'){
+    k=kpi('stock','Close Before Launch','$'+f.c18,'',spark([f.c16,f.c18],['Nov 16 close','Nov 18 close'],'$','bar',1),`Up from $${f.c16} at the Nov 16 close; it jumped <b>6.22%</b> on Nov 18 as ${ln('m1','reviews landed')}.`,ttRow('TTWO close','Fox Business'))
+     +kpi('stock','Latest Price ('+short(f.dipD)+')','$'+f.dip,'',spark([f.hi,f.c18,f.dip],['July high','Nov 18 close','Latest, '+short(f.dipD)],'$','bar',2),`${ln('m2',f1(f.dipPct)+'%')} from Nov 18; <b>${f1(f.offHi)}%</b> below the July high.`,ttR(f.P.row))
+     +kpi('stock','Year to Date',f.ytd,'%',spark([f.t20,f.n20],['TTWO, 20 days','Nasdaq-100, 20 days'],'%','bar'),`Down this year, yet ${ln('q1','beat the Nasdaq-100')} into launch.`,ttRow('TTWO year-to-date change'))
+     +kpi('coin','Median Analyst Target','$'+f.tg,'',spark([f.dip,f.tg],['Latest price','Median target'],'$','bar'),`<b>+${f1(f.up)}%</b> over $${f.dip}; <b>${f.buy}%</b> of analysts rate it a buy.`,ttRow('Median price target'));
+    rec=`Record sales didn't lift the share price: it rose before launch, when investors bet on a hit, and slipped once the game was out. Take-Two expects about $${f.gl.toFixed(0)} billion in sales this financial year; its next earnings report will show whether the game keeps selling. This isn't investment advice.`;
+    g=card(`Take-Two ${gl('sell the news','sold the news')}: $${f.dip} on ${short(f.dipD)}`,'TTWO share price, $ (reported and daily-refresh prices)','price','Prices quoted in news reports up to launch week, then closing prices added by the daily refresh, up to Dec 17. Nov 21 is approximate: Benzinga reported it steadying near $210.','Tradeview · BigGo · Fox Business · TradingView · Benzinga')
+     +card('It still beat the market into launch','% change over the 20 sessions before Nov 19','rel','Take-Two rose while the Nasdaq-100 fell over the same 20 trading sessions (TradingView).','TradingView')
+     +`<section class="card"><h3>Guidance and analysts point to a record year</h3><div class="un">Take-Two FY27 and Street views</div>
+      <div class="sub">FY27 ${gl('net bookings')} guidance, $ billion</div>
+      ${mrow('Low',`$${f.gl.toFixed(1)}B`,f.gl/9*100,'var(--uk)',ttRow('FY27 net bookings guidance low'))}${mrow('High',`$${f.gh}B`,f.gh/9*100,'var(--uk)',ttRow('FY27 net bookings guidance high'))}
+      <div class="sub">Analysts</div>
+      ${mrow('Rate it a buy',f.buy+'%',f.buy,'var(--eu)',ttRow('Analysts rating buy'))}
+      <div class="sub">Price vs targets, $</div>
+      ${mrow('Latest ('+short(f.dipD)+')','$'+f.dip,f.dip/300*100,'var(--uk)',ttR(f.P.row))}${mrow('July high','$'+f.hi,f.hi/300*100,'var(--eu)',ttRow('TTWO July high'))}${mrow('Median target','$'+f.tg,f.tg/300*100,'var(--gold)',ttRow('Median price target'))}
+      <div class="about"><button class="ab" data-tb="About This Chart" data-src="Take-Two 8-K · The Motley Fool · Tradeview" data-tt="Guidance from Take-Two's Nov 9 earnings release (SEC 8-K). Analyst figures from The Motley Fool, Nov 19.">About This Chart</button><span class="src">${srcLinks("Take-Two 8-K · The Motley Fool · Tradeview")}</span></div></section>`;
+    cols='1.4fr 1fr 1fr';
+  }
+  if(p==='buzz'){
+    k=kpi('live','Peak Live Viewers',f2(f.all),'M',spark([f.tw,f.yt],['Twitch','YouTube'],'M viewers','bar',0),`Across platforms on Nov 18, ${ln('v1',f1(f.vx)+'×')} VALORANT's 2020 record.`,ttRow('Peak viewers, all platforms'))
+     +kpi('live','Hours Watched',f1(f.hrs),'M hrs',spark([f.all,f.vb],['GTA VI peak live','VALORANT record'],'M viewers','bar'),`Launch week across Twitch, YouTube and Kick. Bars: peak vs the old record.`,ttRow('Hours watched, launch week'))
+     +kpi('live','Twitch Peak',f2(f.tw),'M',spark([3.31,3.294],['Streams Charts','SullyGnome'],'M viewers','bar',S.tw==='sc'?0:1),`Twitch's all-time high for a game (${TW[S.tw]}).`,ttRow('Peak viewers, Twitch',TW[S.tw]))
+     +kpi('pad','Call of Duty Players',f.cod,'%',spark([f.cod,f.fn].map(Math.abs),['Call of Duty','Fortnite'],'% lost','bar'),`${ln('w1','Daily players')} over launch weekend; Fortnite <b>${f.fn}%</b>.`,ttRow('Call of Duty daily players change'));
+    rec=`More people watched GTA VI being played live than any game launch before, ${f1(f.vx)} times the old record. Players also left other big games: Call of Duty lost almost half its daily players over the launch weekend.`;
+    g=card(`Live viewing was ${f1(f.vx)}× the old launch record`,`Peak ${'concurrent viewers'}, millions`,'view','Peaks on Nov 18 during the regional rollout (Streams Charts; Twitch figure from the source chosen in the filter). VALORANT: 2020 closed-beta record.','Streams Charts · SullyGnome via Dot Esports')
+     +card('Food delivery rose, rival shooters fell','% change during launch','rivals',`Sensor Tower panel estimates: delivery orders among GTA VI buyers on Nov 19 vs a week earlier; ${G['daily players'].toLowerCase()}`,'Sensor Tower via Forbes Middle East and Shane the Gamer')
+     +`<section class="card"><h3>Search, reviews and streams all ran hot</h3><div class="un">Attention snapshot</div>
+      <div class="att">
+      <div class="ag"><div class="agk">Search</div><div class="agt">Google Trends index, week to Jun 23</div>
+      ${mrow('GTA 6',f.gt,f.gt,'var(--uk)',ttRow('Google Trends: GTA 6'))}${mrow('"crypto"',f.gc,f.gc,'var(--eu)',ttRow('Google Trends: crypto'))}</div>
+      <div class="ag"><div class="agk">Reviews</div><div class="agt">Metacritic, early critic score</div>${mrow('GTA VI',f.mc+'/100',f.mc,'var(--uk)',ttRow('Metacritic score'))}</div>
+      <div class="ag"><div class="agk">Streams</div><div class="agt">Peak live viewers, millions</div>${mrow('GTA VI launch',f2(f.all)+'M',f.all/8*100,'var(--uk)',ttRow('Peak viewers, all platforms'))}${mrow('VALORANT 2020',f.vb+'M',f.vb/8*100,'var(--eu)',ttRow('VALORANT beta peak viewers'))}</div>
+      </div>
+      <div class="about"><button class="ab" data-tb="About This Chart" data-src="The Crypto Times · Yahoo Finance · Streams Charts" data-tt="No Google Trends reading for launch week was published yet; the June reading followed a pre-order update. Trends is a relative 0-100 index, not a count.">About This Chart</button><span class="src">${srcLinks("The Crypto Times · Yahoo Finance · Streams Charts")}</span></div></section>`;
+    cols='1.3fr 1fr 1fr';
+  }
+  return `<section class="kpis">${k}</section><div class="rec"><span class="tag">What it means</span><span>${rec}</span></div><div class="grid" style="--cols:${cols}">${g}</div>`;
+}
+
+
+const STEPICON={
+find:`<svg viewBox="0 0 40 40"><circle cx="17" cy="17" r="10" fill="none" stroke="currentColor" stroke-width="4"/><path d="M25 25l9 9" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>`,
+check:`<svg viewBox="0 0 40 40"><rect x="5" y="5" width="30" height="30" rx="8" fill="none" stroke="currentColor" stroke-width="4"/><path d="M12 21l6 6 11-13" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+tag:`<svg viewBox="0 0 40 40"><path d="M6 8v12l15 15 14-14L20 6H8z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><circle cx="14" cy="14" r="3" fill="currentColor"/></svg>`,
+save:`<svg viewBox="0 0 40 40"><rect x="6" y="6" width="28" height="28" rx="5" fill="none" stroke="currentColor" stroke-width="4"/><path d="M6 14h28M14 6v8M26 6v8" stroke="currentColor" stroke-width="4"/><rect x="13" y="21" width="6" height="6" rx="1.5" fill="currentColor"/></svg>`,
+show:`<svg viewBox="0 0 40 40"><rect x="4" y="7" width="32" height="22" rx="4" fill="none" stroke="currentColor" stroke-width="4"/><path d="M11 24v-5M17 24v-9M23 24v-6M29 24v-11" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><path d="M14 35h12" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>`};
+const RUN=()=>`From ${short(SNAPS[0])} to ${short(SNAPS[SNAPS.length-1])}, ${SNAPS[SNAPS.length-1].slice(0,4)}`;
+const STEPS=[
+ ['find','Look for new numbers','Each morning of the run, Claude, an AI assistant, searched news sites, research firms and market data for new GTA VI figures.'],
+ ['check','Check each one','It opened the articles to confirm the number, its date and who reported it. Anything it couldn’t confirm was left out, not guessed.'],
+ ['tag','Label the source','Each number is tagged Official, Estimate, Reported or Market data, with a link to its report. Hover any number to see it.'],
+ ['save','Save the day’s copy','The numbers were saved under that day’s date, so you can look back at any saved day with the As of filter.'],
+ ['show','Update the dashboard','Cards and charts are drawn from the saved copy you pick. The page now runs on its own from those files, with no AI needed.']];
+const TYPEDESC={Official:'From Take-Two or Sony',Estimate:'Research firms; not confirmed','Market data':'Share prices and viewer counts',Reported:'Published by news outlets'};
+function how(f){
+  const srcs={};D.forEach(r=>{if(!r.s)return;const k=r.t||'Reported';(srcs[k]=srcs[k]||{});srcs[k][r.s]=r.url||srcs[k][r.s]});
+  const nSrc=new Set(D.map(r=>r.s)).size;
+  const flow=STEPS.map(([ic,t,b],i)=>`<li class="fs"><div class="fn"><span class="fb">${i+1}</span><span class="fi">${STEPICON[ic]}</span></div><h3>${t}</h3><p>${b}</p></li>`).join('');
+  const order=['Official','Estimate','Market data','Reported'];
+  const src=order.filter(t=>srcs[t]).map(t=>`<div class="sg"><div class="sh"><b>${esc(t)}</b><span>${esc(TYPEDESC[t]||'')}</span></div><div class="sl">${Object.entries(srcs[t]).map(([n,u])=>/^https:\/\//.test(u||'')?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`:`<span>${esc(n)}</span>`).join('')}</div></div>`).join('');
+  const notes=[
+   ['Official vs estimate','Take-Two shared launch revenue and pre-release copies (32.5M). Launch-weekend copy counts come from research firms, so the Sales Estimate filter lets you pick one.'],
+   ['Why two Twitch numbers','Two trackers counted the same peak a little differently; pick one under Twitch count.'],
+   ['The data is final','Collection ended on Dec 18, 2026. Share prices, sales and viewer counts have not been updated since. No snapshot was saved on Dec 7.'],
+   ['Fan-made','Not affiliated with Rockstar Games or Take-Two, and not investment advice. Artwork is original.']];
+  return `<div class="rec info" role="note"><svg class="ii" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 9v5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="10" cy="6.2" r="1.2" fill="currentColor"/></svg><span><b>Note:</b> ${RUN()}, an AI assistant gathered public GTA VI numbers every morning, checked them, labelled where each came from and saved a daily copy. Collection has ended, and this dashboard now runs from those saved copies.</span></div>
+  <div class="howg">
+    <section class="card flowc"><h3>From news reports to your screen, in five steps</h3><div class="un">Live collection ran each morning (Manila time) ${RUN().replace('From','from')}</div><div class="hstats"><span><b>${SNAPS.length}</b> ${SNAPS.length===1?'day':'days'} of history</span><span><b>${D.length}</b> numbers in this snapshot</span><span><b>${nSrc}</b> sources</span><span>Collected <b>${esc(short(SNAPS[0]))} – ${esc(short(SNAPS[SNAPS.length-1]))}</b></span><button type="button" class="btn gold databtn" id="dataBtn">View data &amp; download</button></div><ol class="flow">${flow}</ol></section>
+    <div class="howb">
+      <section class="card"><h3>Where the numbers come from</h3><div class="un">${nSrc} sources in the ${esc(short(S.asof))} snapshot · click a name to open the report</div><div class="sgs">${src}</div></section>
+      <section class="card"><h3>Good to know</h3><div class="un">Plain answers to common questions</div><ul class="notes">${notes.map(([t,b])=>`<li><b>${t}</b><span>${b}</span></li>`).join('')}</ul></section>
+    </div>
+  </div>`;
+}
+
+/* ---------- story: one complete, connected story per section ---------- */
+const CHAP=['overview','sales','market','buzz'];
+const CHT={overview:'A record-breaking week',sales:'How the copies added up',market:'Why the stock didn’t celebrate',buzz:'Where everyone’s attention went'};
+function stories(f){const cs=cum(),P=f.P,L=P.v.length-1,ci=l=>Math.max(0,cs.labels.indexOf(l)),pi=d=>Math.max(0,P.d.indexOf(d));
+ const c=(id,ds,i,t,dx,dy)=>({id,ds,i,t,dx,dy});
+ return {
+ overview:[
+  {k:'rev',h:'Revenue, $ billion',t:`It started with a record: $${f.day1}B`,b:`On Nov 20, Take-Two announced that pre-orders plus first-day sales of GTA VI reached ${ln('o1','$'+f.day1+' billion')}. It called this the biggest launch in entertainment history, ahead of any film’s opening.`,c:[c('o1',0,0,'$'+f.day1+'B, official',40,-4)]},
+  {k:'rev',h:'Revenue, $ billion',t:`${f1(f.x)} times what GTA V made`,b:`Thirteen years earlier, GTA V set the old record with ${ln('o2','$'+f.gv+' billion')} on its first day. GTA VI didn’t just beat it; it took in almost five times as much.`,c:[c('o2',0,2,'GTA V: $'+f.gv+'B (2013)',-170,-60)]},
+  {k:'rev',h:'Revenue, $ billion',t:'And the money kept coming',b:`By the end of launch weekend, research firm Alinea Analytics estimates players had spent ${ln('o3','more than $'+f1(val('Launch-weekend revenue'))+' billion')}. That’s an estimate, but it points the same way: the first day was only the start.`,c:[c('o3',0,1,'$4B+ in 4 days (est.)',-190,-40)]},
+  {k:'cum',h:'Copies sold, millions, cumulative',t:`About ${f1(f.wk)} million copies in four days`,b:`Behind that money were players: ${ln('o4',f1(f.wk)+'M')} copies by Nov 22 (${esc(SRC[S.src])}), roughly ${f.own}% of everyone who owns a PS5 or an Xbox Series.`,c:[c('o4',0,cs.iEnd,f1(cs.v[cs.iEnd])+'M by '+cs.labels[cs.iEnd],-170,30)]},
+  {k:'view',h:'Peak live viewers, millions',t:'Even more people watched than played',b:`On launch day, ${ln('o5',f2(f.all)+'M')} people watched GTA VI being played live at the same moment, ${f1(f.vx)}× the previous record for any game launch.`,c:[c('o5',0,0,f2(f.all)+'M live',-200,30)]},
+  {k:'price',h:'Take-Two share price, $',t:'The one number that didn’t celebrate',b:`While sales and viewing broke records, Take-Two’s share price slipped to ${ln('o6','$'+f.dip)} by ${short(f.dipD)}, ${f1(f.dipPct)}% below its pre-launch close. Why? That story is in Market; first, how the copies added up.`,c:[c('o6',0,L,'$'+f.dip+' on '+short(f.dipD),-150,40)]}],
+ sales:[
+  {k:'cum',h:'Copies sold, millions, cumulative',t:'Fans ordered long before launch',b:`A week before release, a pre-order tracker had already counted ${ln('s1',f1(cs.v[0])+'M')} copies on Nov 13. People were paying for a game they couldn’t play yet.`,c:[c('s1',0,0,f1(cs.v[0])+'M pre-orders, Nov 13',20,-50)]},
+  {k:'cum',h:'Copies sold, millions, cumulative',t:'About a million more every day',b:`Three days later the count reached ${ln('s2',f1(cs.v[cs.iPre])+'M')}, adding close to a million pre-orders a day as release got closer.`,c:[c('s2',0,cs.iPre,f1(cs.v[cs.iPre])+'M by Nov 16',20,-50)]},
+  {k:'cum',h:'Copies sold, millions, cumulative',t:'The launch rolled around the world',b:`GTA VI unlocked first in New Zealand and Australia. By midday Nov 18, before it reached the US, Sensor Tower already counted ${ln('s3',f1(cs.v[ci('Nov 18')])+'M')} copies.`,c:[c('s3',0,ci('Nov 18'),f1(cs.v[ci('Nov 18')])+'M, midday Nov 18',-60,-60)]},
+  {k:'cum',h:'Copies sold, millions, cumulative',t:'Launch day added millions in hours',b:`By the evening of Nov 19 the total hit ${ln('s4',f1(cs.v[cs.iDay])+'M')}: about ${f1(cs.v[cs.iDay]-cs.v[cs.iPre])} million more than the pre-order count, most of it in a single day.`,c:[c('s4',0,cs.iDay,f1(cs.v[cs.iDay])+'M by launch evening',-230,-10)]},
+  {k:'cum',h:'Copies sold, millions, cumulative',t:'By Sunday: roughly 45 to 48 million',b:`${esc(SRC[S.src])} puts the four-day total at ${ln('s5',f1(f.wk)+'M')}. The other research firm says ${S.src==='st'?f1(f.wkA)+'M (Alinea)':f1(f.wkS)+'M (Sensor Tower)'}. Take-Two hasn’t shared its own count, so treat this as a range.`,c:[c('s5',0,cs.iEnd,f1(cs.v[cs.iEnd])+'M by '+cs.labels[cs.iEnd],-170,30)]},
+  {k:'plat',h:'Launch-weekend copies, millions',t:'Three in four were bought for PS5',b:`${ln('s6',f1(f.ps5s)+'%')} of launch-weekend copies were for PlayStation 5 (${f1(f.ps5)}M) against ${f1(f.xb)}M for Xbox Series. There’s no PC version yet, so every copy so far is on console.`,c:[c('s6',0,0,f1(f.ps5)+'M on PS5',-150,40)]},
+  {k:'rev',h:'Revenue, $ billion',t:'The official number is still money, not copies',b:`Take-Two’s only official figure is ${ln('s7','$'+f.day1+'B')} in revenue. The copy counts above are estimates; the next earnings report should finally give an official number. Meanwhile, investors were reacting in their own way.`,c:[c('s7',0,0,'$'+f.day1+'B, official',40,-4)]}],
+ market:[
+  {k:'price',h:'Take-Two share price, $',t:'Confidence before launch',b:`On Nov 10, after Take-Two repeated its forecast of $${f.gl.toFixed(1)}–${f.gh} billion in sales for the year, the stock jumped 8.3% to ${ln('m1','$'+val('TTWO close','Tradeview Markets'))}.`,c:[c('m1',0,pi('2026-11-10'),'+8.3% after earnings',20,-60)]},
+  {k:'price',h:'Take-Two share price, $',t:'A nervous day a week before launch',b:`On Nov 16 the stock opened at ${ln('m2','$'+val('TTWO open'))} and closed at $${f.c16}: a drop of 6.3% in one day as traders took profits.`,c:[c('m2',0,P.iOpen,'$'+val('TTWO open')+' open',20,-40)]},
+  {k:'rel',h:'% change over the 20 trading days before launch',t:'It still beat the wider market',b:`Over the 20 trading days before launch, Take-Two rose ${ln('m3','+'+f.t20+'%')} while the Nasdaq-100 fell ${f.n20}%. Investors were clearly betting on the game.`,c:[c('m3',0,0,'+'+f.t20+'%',50,10)]},
+  {k:'price',h:'Take-Two share price, $',t:'Reviews sent it higher',b:`When reviews arrived on Nov 18, with an early Metacritic score of ${f.mc} out of 100, shares rose ${ln('m4','6.22%')} to $${f.c18}, before anyone could buy the game.`,c:[c('m4',0,P.i18,'+6.22% on review day',-60,-58)]},
+  {k:'price',h:'Take-Two share price, $',t:'Then came the “sell the news” moment',b:`Once the game was out, traders who had bought on the hype sold. The price slipped to ${ln('m5','$'+f.dip)} by ${short(f.dipD)}, ${f1(f.offHi)}% below its July high of $${f.hi}. Record sales were already in the price.`,c:[c('m5',0,L,'$'+f.dip+' on '+short(f.dipD),-150,40)]},
+  {k:'price',h:'Take-Two share price, $',t:'Analysts still see room to grow',b:`${f.buy}% of analysts rate the stock a buy, with a median target of ${ln('m6','$'+f.tg)}, about ${f1(f.up)}% above the latest price. The next test is the earnings report. This isn’t investment advice.`,c:[c('m6',2,L,'Median target $'+f.tg,-210,30)]}],
+ buzz:[
+  {k:'view',h:'Peak live viewers, millions',t:'The most-watched game launch ever',b:`At the peak on launch day, ${ln('b1',f2(f.all)+'M')} people were watching GTA VI live at the same moment across Twitch, YouTube and Kick.`,c:[c('b1',0,0,f2(f.all)+'M live',-200,30)]},
+  {k:'view',h:'Peak live viewers, millions',t:'Twitch broke its own record',b:`On Twitch alone the peak was ${ln('b2',f2(f.tw)+'M')} (${esc(TW[S.tw])}), the highest audience ever for a single game on the platform. YouTube was close behind at ${f2(f.yt)}M.`,c:[c('b2',0,1,f2(f.tw)+'M on Twitch',-30,40)]},
+  {k:'view',h:'Peak live viewers, millions',t:`${f1(f.vx)} times the old record`,b:`The previous launch record was VALORANT’s ${ln('b3',f.vb+'M')} in 2020. Across launch week, people spent ${f1(f.hrs)} million hours watching GTA VI streams.`,c:[c('b3',0,3,'VALORANT 2020: '+f.vb+'M',40,-30)]},
+  {k:'rivals',h:'% change during launch weekend',t:'Players left other big games',b:`That attention came from somewhere. Over launch weekend, Call of Duty’s daily players fell ${ln('b4',f.cod+'%')}, almost half.`,c:[c('b4',0,3,'Call of Duty '+f.cod+'%',40,-36)]},
+  {k:'rivals',h:'% change during launch weekend',t:'Even Fortnite felt it',b:`Fortnite, one of the world’s most played games, lost ${ln('b5',f.fn+'%')} of its daily players over the same weekend.`,c:[c('b5',0,2,'Fortnite '+f.fn+'%',40,-36)]},
+  {k:'rivals',h:'% change during launch weekend',t:'And players ordered in',b:`Instead of going out, buyers stayed in: DoorDash orders among GTA VI buyers rose ${ln('b6','+'+f.dd+'%')} on launch day and Uber Eats orders +${f.ue}%, compared with a week earlier.`,c:[c('b6',0,0,'DoorDash +'+f.dd+'%',-150,30)]}]};}
+const CLOSE={overview:'In short: a record sale, a huge audience and a cautious stock. Next, see how the copies added up.',
+ sales:'Most buyers arrived in the first 72 hours, and three in four played on PS5. Next: why investors didn’t celebrate.',
+ market:'The stock had already priced in a hit; the next big test is Take-Two’s earnings report. Next: where everyone’s attention went.',
+ buzz:'GTA VI didn’t just sell; it pulled viewers and players away from other games. Back to the start, or see how this scorecard is made.'};
+function steps(p,f){return stories(f)[p]||[]}
+function story(p,f){const N=steps(p,f),n=CHAP.indexOf(p),nx=CHAP[n+1];
+  const rows=N.map((s,i)=>`<section class="srow" data-i="${i}"><article class="step"><div class="k">${esc(PN[p])} story · ${esc(CHT[p])}</div><h2>${s.t}</h2><p class="txt">${s.b}</p><div class="sn">Step ${i+1} of ${N.length}${i<N.length-1?' · Keep scrolling ↓':''}</div></article>
+    <div class="pin"><h3>${esc(s.h)}</h3><div class="fig"><canvas data-si="${i}" role="img" aria-label="${esc(s.t)}"></canvas></div></div></section>`).join('');
+  return `<div class="srows" id="steps">${rows}<section class="srow end" data-i="${N.length}"><article class="step fin"><div class="k">${esc(PN[p])} story · What it means</div><h2>${esc(CHT[p])}</h2><p>${esc(CLOSE[p])}</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px"><button class="btn" data-go="${p}-dash">Explore the dashboard</button>${nx?`<button class="btn gold" data-go="${nx}-story">Next story: ${esc(PN[nx])} →</button>`:`<button class="btn gold" data-go="overview-story">Back to the first story</button><button class="btn" data-go="how-dash">How it works</button>`}</div></article></section></div>`;
+}
+function setStep(i,f){if(i===S.step)return;S.step=i;$$('.srow').forEach(e=>e.classList.toggle('on',+e.dataset.i===i))}
+
+/* ---------- render ---------- */
+function render(){
+  const f=F();CH.forEach(c=>c.destroy());CH=[];if(obs){obs.disconnect();obs=null}
+  $('#title').innerHTML=`<span class="gv">GTA VI</span> ${S.page==='overview'||S.page==='how'?'<span class="gs">·</span> ':''}${esc(TITLE[S.page](f))}`;fitTitle();$('#asofTxt').textContent=short(S.asof)+', '+S.asof.slice(0,4);$('#snapN').textContent=`Snapshot ${S.asof} · ${SNAPS.length} stored`;
+  $('#asof').innerHTML=[...SNAPS].reverse().map(d=>`<option value="${esc(d)}"${d===S.asof?' selected':''}>${esc(short(d)+', '+d.slice(0,4))}${d===SNAPS[SNAPS.length-1]?' (latest)':''}</option>`).join('');$('#pn').textContent=`Section ${PAGES.indexOf(S.page)+1} of ${PAGES.length} · ${PN[S.page]}${S.page==='how'?'':' · '+(S.view==='story'?'Story':'Dashboard')}`;
+  $('#tabs').innerHTML=PAGES.map(p=>(p==='how'?'<div class="navsep" role="presentation"><span>About This Dashboard</span></div>':'')+`<button role="tab" aria-selected="${p===S.page}" data-tab="${p}"${p==='how'?' class="navhow"':''}>${p==='how'?'<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 9v5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="10" cy="6.2" r="1.2" fill="currentColor"/></svg>':''}${PN[p]}</button>`).join('');
+  $$('#viewSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.view));
+  $$('#modeSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S.mode));
+  $$('#srcSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===S.src));
+  $$('#twSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===S.tw));
+  $('#srcPill').setAttribute('aria-pressed',S.showSrc);document.body.classList.toggle('showsrc',S.showSrc);
+  const m=$('#main');
+  if(S.page==='how'&&S.view==='story')S.view='dash';
+  $$('#viewSeg button').forEach(b=>{b.disabled=S.page==='how'&&b.dataset.v==='story';b.title=b.disabled?'Story view is not available on How It Works':''});
+  m.classList.toggle('howpage',S.page==='how');m.classList.toggle('storym',S.view==='story');
+  if(S.view==='dash'){m.innerHTML=dash(S.page,f);$$('#main canvas[data-key]').forEach(c=>chart(c,c.dataset.key,f));
+    if(!document.body.classList.contains('fluid')){const mi=$$('.kpis .mini');const mh=Math.max(0,...mi.map(e=>e.offsetHeight));mi.forEach(e=>e.style.minHeight=mh+'px')}}
+  else{m.innerHTML=story(S.page,f);S.step=-1;const box=$('#steps');const N=steps(S.page,f);
+    $$('#steps canvas[data-si]').forEach(c=>{const st=N[+c.dataset.si];chart(c,st.k,f,st.c)});setStep(0,f);
+    const pick=()=>{const fluid=document.body.classList.contains('fluid');const r=fluid?{top:0,height:innerHeight}:box.getBoundingClientRect();const line=r.top+r.height*.25;let best=0,bd=1e9;
+      $$('.srow').forEach(e=>{const b=e.getBoundingClientRect(),d=Math.abs((b.top+b.bottom)/2-line);if(d<bd){bd=d;best=+e.dataset.i}});setStep(best,F())};
+    box.addEventListener('scroll',pick,{passive:true});window.onscroll=document.body.classList.contains('fluid')?pick:null}
+  const h=S.page+(S.view==='story'?'-story':'');if(location.hash.slice(1)!==h){try{window.history.replaceState(null,'','#'+h)}catch(e){}}
+}
+function fitTitle(){const t=$('#title');if(document.body.classList.contains('fluid')){t.style.fontSize='';return}let z=34;t.style.fontSize=z+'px';const lines=()=>Math.round(t.scrollHeight/(z*1.12));while(lines()>2&&z>26){z-=1;t.style.fontSize=z+'px'}}
+function go(id){const [p,v]=id.split('-');if(PAGES.includes(p))S.page=p;S.view=v==='story'?'story':'dash';render();$('#main').scrollTop=0}
+function fromHash(){const h=location.hash.slice(1);if(!h)return;const [p,v]=h.split('-');if(PAGES.includes(p)){S.page=p;S.view=v==='story'?'story':'dash'}}
+
+/* ---------- theme ---------- */
+function applyMode(){const r=document.documentElement;if(!['hybrid','light','dark'].includes(S.mode))S.mode='hybrid';r.setAttribute('data-mode',S.mode);
+  if(r.getAttribute('data-eff')!==S.mode){r.setAttribute('data-eff',S.mode)}}
+
+
+
+/* ---------- 16:9 fit ---------- */
+function fit(){const fr=$('#frame'),st=$('#stage'),fluid=innerWidth<640;/* phones: portrait, fluid; tablet and desktop: fixed 16:10 */document.body.classList.toggle('fluid',fluid);
+  if(fluid){st.style.transform='';fr.style.width='';fr.style.height='';return}const g=Math.max(14,Math.round(Math.min(innerWidth,innerHeight)*.03)),s=Math.min((innerWidth-2*g)/1600,(innerHeight-2*g)/1000);st.style.transform=`scale(${s})`;fr.style.width=1600*s+'px';fr.style.height=1000*s+'px'}
+let wasFluid=null;const fitObs=new ResizeObserver(()=>{fit();const fl=document.body.classList.contains('fluid');if(wasFluid!==null&&fl!==wasFluid)render();wasFluid=fl});fitObs.observe(document.documentElement);
+
+/* ---------- tooltips + linked annotations ---------- */
+const tip=$('#tip');
+let tipT=null,tipEl=null;
+const urlOk=u=>/^https:\/\//.test(u||'');
+function tipLinks(t){const out=[];if(urlOk(t.dataset.url))out.push([t.dataset.un||'Source',t.dataset.url]);
+  (t.dataset.src||'').split(' · ').forEach(n=>{const u=LINKS[n.trim()];if(urlOk(u))out.push([n.trim(),u])});return out}
+function showTip(t,e){clearTimeout(tipT);tipEl=t;const L=tipLinks(t);
+  tip.innerHTML=(t.dataset.tb?`<b>${esc(t.dataset.tb)}</b>`:'')+esc(t.dataset.tt||'')+(t.dataset.tr?`<i>${esc(t.dataset.tr)}</i>`:'')+
+   (L.length?`<span class="tl">${L.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">Open report: ${esc(n)} ↗</a>`).join('')}</span>`:'');
+  tip.classList.toggle('lk',L.length>0);tip.classList.add('on');
+  const w=tip.offsetWidth,h=tip.offsetHeight;
+  if(L.length||!e){const b=t.getBoundingClientRect();tip.style.left=Math.max(8,Math.min(innerWidth-w-8,b.left))+'px';tip.style.top=(b.bottom+h+8>innerHeight?b.top-h-4:b.bottom+4)+'px'}
+  else{tip.style.left=Math.min(innerWidth-w-8,e.clientX+14)+'px';tip.style.top=(e.clientY+h+20>innerHeight?e.clientY-h-12:e.clientY+16)+'px'}}
+function hideTip(now){clearTimeout(tipT);tipT=setTimeout(()=>{tip.classList.remove('on','lk');tipEl=null},now?0:tip.classList.contains('lk')?450:0)}
+document.addEventListener('mouseover',e=>{const a=e.target.closest('[data-ann]');
+  if(a&&HOT!==a.dataset.ann){HOT=a.dataset.ann;redrawAll()}else if(!a&&HOT){HOT=null;redrawAll()}
+  if(e.target.closest('#tip')){clearTimeout(tipT);return}
+  const t=e.target.closest('[data-tt],[data-tb]');if(!t){if(tipEl)hideTip();return}if(t!==tipEl)showTip(t,e)});
+document.addEventListener('mousemove',e=>{if(!tip.classList.contains('on')||tip.classList.contains('lk')||!tipEl)return;const w=tip.offsetWidth,h=tip.offsetHeight;
+  tip.style.left=Math.min(innerWidth-w-8,e.clientX+14)+'px';tip.style.top=(e.clientY+h+20>innerHeight?e.clientY-h-12:e.clientY+16)+'px'});
+document.addEventListener('focusin',e=>{if(e.target.closest('#tip'))return;const t=e.target.closest('[data-tt]');if(t)showTip(t)});
+document.addEventListener('focusout',e=>{if(!tip.contains(e.relatedTarget))hideTip()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hideTip(true)});
+
+/* ---------- controls ---------- */
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.tab){S.page=t.dataset.tab;render()}
+  else if(t.dataset.v){S.view=t.dataset.v;render()}
+  else if(t.dataset.m){S.mode=t.dataset.m;applyMode();render()}
+  else if(t.dataset.s){S.src=t.dataset.s;store('gta6-src',S.src);render()}
+  else if(t.dataset.t){S.tw=t.dataset.t;store('gta6-tw',S.tw);render()}
+  else if(t.dataset.go){go(t.dataset.go)}
+  else if(t.dataset.dot){const el=$(`.step[data-i="${t.dataset.dot}"]`);el&&el.scrollIntoView({block:'center'});setStep(+t.dataset.dot,F())}
+  else if(t.id==='srcPill'){S.showSrc=!S.showSrc;store('gta6-showsrc',S.showSrc?'1':'0');render()}
+  else if(t.id==='reset'){Object.assign(S,{page:'overview',view:'dash',src:'st',tw:'sc',showSrc:false,mode:'hybrid'});applyMode();['gta6-src','gta6-tw','gta6-showsrc','gta6-asof'].forEach(k=>store(k,''));loadSnap(SNAPS[SNAPS.length-1])}
+  else if(t.id==='copy'){const u=location.href;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{t.textContent='Copied'},()=>{t.textContent='Copy blocked'}).finally(()=>setTimeout(()=>t.textContent='Copy Link',1600))}
+  else if(t.id==='askBtn'){const a=$('#ask');a.hidden=!a.hidden;t.setAttribute('aria-expanded',!a.hidden);if(!a.hidden)askTab('common')}
+  else if(t.id==='askClose'){$('#ask').hidden=true;$('#askBtn').setAttribute('aria-expanded','false')}
+  else if(t.dataset.a){askTab(t.dataset.a)}
+  else if(t.dataset.q!==undefined){answer(+t.dataset.q)}
+});
+addEventListener('hashchange',()=>{fromHash();render()});
+
+/* ---------- ask the data (no AI) ---------- */
+const QS=[
+ {q:'How many copies sold in the launch weekend?',a:f=>[`<b>${f1(f.wk)}M copies</b> by Nov 22 (${SRC[S.src]}). The other tracker says ${S.src==='st'?'44.9M (Alinea)':'47.8M (Sensor Tower)'}.`,`Took the "Launch-weekend copies" row for the source chosen in the Sales estimate filter. Both are third-party estimates.`]},
+ {q:'What was the official first-day revenue?',a:f=>[`<b>$${f.day1}B</b>, pre-orders plus day one (Take-Two, Nov 20).`,'The only official sales figure in the dataset: "Pre-order + first-day revenue", Take-Two via Variety.']},
+ {q:'How much bigger than GTA V?',a:f=>[`<b>${f1(f.x)}×</b>: $${f.day1}B vs $${f.gv}B in 2013.`,`Divided GTA VI's official day-one figure by GTA V's first-day revenue: ${f.day1} ÷ ${f.gv} = ${f2(f.x)}.`]},
+ {q:'How did Take-Two stock react?',a:f=>[`Up <b>6.22%</b> to $${f.c18} on Nov 18, latest <b>$${f.dip}</b> on ${short(f.dipD)} (${f1(f.dipPct)}% from Nov 18). Still ${f.ytd}% this year.`,`(${f.dip} − ${f.c18}) ÷ ${f.c18} = ${f1(f.dipPct)}%. Prices are those quoted in news reports.`]},
+ {q:'What share of copies were on PS5?',a:f=>[`<b>${f1(f.ps5s)}%</b>: ${f.ps5}M PS5 vs ${f.xb}M Xbox (Alinea).`,'Alinea reports the share directly (75.1%); the copy counts are rounded, so dividing them gives about 74%.']},
+ {q:'How big was the streaming peak?',a:f=>[`<b>${f2(f.all)}M</b> live viewers across platforms; Twitch ${f2(f.tw)}M (${TW[S.tw]}). That is ${f1(f.vx)}× VALORANT's 2020 record.`,`${f.all} ÷ ${f.vb} = ${f2(f.vx)}. Twitch value follows the Twitch count filter.`]},
+ {q:'Which rivals lost players?',a:f=>[`Call of Duty <b>${f.cod}%</b> and Fortnite <b>${f.fn}%</b> in daily players over launch weekend.`,'Sensor Tower estimates rows in the Competition category.']}];
+function answer(i){const f=F(),[a,h]=QS[i].a(f);$('#ans').innerHTML=`<div>${a}</div><div class="how"><b>How it was worked out:</b> ${esc(h)}</div>`}
+function askTab(t){$$('#askSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===t));const b=$('#askBody');
+  if(t==='common')b.innerHTML=`<div class="qs">${QS.map((q,i)=>`<button data-q="${i}">${esc(q.q)}</button>`).join('')}</div>`;
+  if(t==='build'){const ms=[...new Set(D.map(r=>r.m))];b.innerHTML=`<label class="sub" for="bm">Metric</label><select id="bm">${ms.map(m=>`<option>${esc(m)}</option>`).join('')}</select>`;
+    const show=()=>{const m=$('#bm').value,rs=D.filter(r=>r.m===m);$('#ans').innerHTML=rs.map(r=>`<div style="margin-bottom:6px"><b>${esc(r.v)} ${esc(r.u)}</b> · ${esc(r.d||'date n/a')} · ${esc(r.t)} · ${esc(r.s)}${r.n?' · '+esc(r.n):''}</div>`).join('')+`<div class="how"><b>How it was worked out:</b> listed every row whose metric is "${esc(m)}", unchanged.</div>`};
+    $('#bm').addEventListener('change',show);show()}
+  if(t==='type'){b.innerHTML=`<label class="sub" for="ti">Type a few words, e.g. "twitch", "ps5", "target"</label><input id="ti" autocomplete="off">`;
+    $('#ti').addEventListener('input',e=>{const w=e.target.value.toLowerCase().split(/\s+/).filter(x=>x.length>1);if(!w.length){$('#ans').textContent='Type to search the dataset.';return}
+      const rs=D.map(r=>({r,s:w.filter(x=>(r.m+' '+r.c+' '+r.s+' '+r.n).toLowerCase().includes(x)).length})).filter(x=>x.s).sort((a,b)=>b.s-a.s).slice(0,6);
+      $('#ans').innerHTML=rs.length?rs.map(({r})=>`<div style="margin-bottom:6px"><b>${esc(r.m)}: ${esc(r.v)} ${esc(r.u)}</b> · ${esc(r.d||'date n/a')} · ${esc(r.t)} · ${esc(r.s)}</div>`).join('')+`<div class="how"><b>How it was worked out:</b> matched your words against metric, category, source and notes; best matches first.</div>`:'No rows match. Try "copies", "stock", "viewers" or "revenue".'})}
+}
+
+/* ---------- dataset viewer + download ---------- */
+const DC=[['d','Figure date'],['c','Category'],['m','Metric'],['v','Value'],['u','Unit'],['t','Type'],['s','Source'],['url','Report link'],['n','Note']];
+let DR=[],DV=[];
+const getSnap=d=>CACHE[d]?Promise.resolve(CACHE[d]):fetch('snapshots/'+encodeURIComponent(d)+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>CACHE[d]=j);
+function dataRows(){const all=$('#dDay').value==='all',ds=all?SNAPS:[$('#dDay').value];$('#dMsg').textContent='Loading…';
+  Promise.all(ds.map(getSnap)).then(js=>{if(($('#dDay').value==='all')!==all||(!all&&$('#dDay').value!==ds[0]))return;DR=js.flatMap(j=>j.rows.map(r=>({...r,day:j.asof})));dataShow()}).catch(()=>{$('#dMsg').textContent='The data could not be loaded. Check your connection and try again.'})}
+function dataShow(){const w=$('#dQ').value.toLowerCase().split(/\s+/).filter(Boolean),all=$('#dDay').value==='all';
+  DV=DR.filter(r=>{const t=[r.m,r.c,r.s,r.t,r.n,r.d].join(' ').toLowerCase();return w.every(x=>t.includes(x))});
+  const lim=300,H=(all?[['day','Snapshot']]:[]).concat(DC);
+  $('#dMsg').textContent=`${DV.length.toLocaleString('en-US')} ${DV.length===1?'row':'rows'}`+(DV.length>lim?`. Showing the first ${lim}; the CSV has all of them.`:'. The CSV has exactly these rows.')+(all?' Each day repeats the earlier figures and adds new ones.':'');
+  $('#dT').innerHTML=DV.length?`<table><thead><tr>${H.map(([k,l])=>`<th${k==='v'?' class="num"':''}>${l}</th>`).join('')}</tr></thead><tbody>${DV.slice(0,lim).map(r=>`<tr>${H.map(([k])=>k==='url'?`<td class="nw">${urlOk(r.url)?`<a href="${esc(r.url)}" target="_blank" rel="noopener">Open report</a>`:''}</td>`:`<td class="${k==='v'?'num':k==='n'?'nt':k==='d'||k==='day'?'nw':''}">${esc(r[k])}</td>`).join('')}</tr>`).join('')}</tbody></table>`:'<p style="padding:20px">No rows match. Try "copies", "stock" or "viewers".</p>';$('#dT').scrollTop=0}
+const canSave=window.top===window;
+function noSave(){$('#dMsg').textContent='Downloads are blocked in this preview. They work on the live site.'}
+$('#dCsv').addEventListener('click',()=>{if(!canSave)return noSave();if(!DV.length)return;
+  const q=v=>{let s=String(v??'');if(typeof v==='string'&&/^[=+@-]/.test(s))s="'"+s;return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s},H=[['day','Snapshot date']].concat(DC);
+  const csv='\ufeff'+[H.map(x=>x[1]).join(',')].concat(DV.map(r=>H.map(([k])=>q(r[k])).join(','))).join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=`gta6-scorecard-${$('#dDay').value==='all'?'all-days':$('#dDay').value}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)});
+$('#dXls').addEventListener('click',e=>{if(!canSave){e.preventDefault();noSave()}});
+$('#dDay').addEventListener('change',dataRows);$('#dQ').addEventListener('input',dataShow);
+$('#dClose').addEventListener('click',()=>$('#dlg').close());$('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg')e.target.close()});
+document.addEventListener('click',e=>{if(!e.target.closest('#dataBtn'))return;hideTip(true);
+  $('#dDay').innerHTML=[...SNAPS].reverse().map(d=>`<option value="${esc(d)}"${d===S.asof?' selected':''}>${esc(short(d)+', '+d.slice(0,4))}</option>`).join('')+'<option value="all">All days</option>';$('#dQ').value='';$('#dlg').showModal();dataRows()});
+
+/* ---------- start ---------- */
+S.mode='hybrid';try{localStorage.removeItem('gta6-mode')}catch(e){}S.src=load('gta6-src')||'st';S.tw=load('gta6-tw')||'sc';S.showSrc=load('gta6-showsrc')==='1';fromHash();
+fit();wasFluid=document.body.classList.contains('fluid');applyMode();
+const CACHE={};
+function loadSnap(d){S.asof=d;
+  (CACHE[d]?Promise.resolve(CACHE[d]):fetch('snapshots/'+encodeURIComponent(d)+'.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}))
+  .then(j=>{CACHE[d]=j;D=j.rows;render()}).catch(()=>{$('#main').innerHTML='<p>Could not load the snapshot for '+esc(d)+'.</p>'})}
+/* every visit opens on the newest snapshot; an earlier As of choice is never remembered */
+try{localStorage.removeItem('gta6-asof')}catch(e){}
+fetch('manifest.json',{cache:'no-store'}).then(r=>r.json()).then(m=>{SNAPS=(m.snapshots||[]).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)).sort();loadSnap(SNAPS[SNAPS.length-1])})
+.catch(()=>{$('#main').innerHTML='<p>Could not load the snapshot list.</p>'});
+document.addEventListener('change',e=>{if(e.target.id==='asof')loadSnap(e.target.value)});
+}
+</script>
+</body>
+</html>
