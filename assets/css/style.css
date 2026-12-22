@@ -306,7 +306,7 @@ section { padding: clamp(3.5rem, 8vw, 6rem) 0; }
 
 /* ---------- Blog ---------- */
 .posts { display: grid; gap: 2rem; }
-.post { display: grid; grid-template-columns: 1fr 380px; gap: 2rem; align-items: start; }
+.post { display: grid; grid-template-columns: minmax(0, 1fr) 352px; gap: 2rem; align-items: start; }
 .post-meta { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .75rem; }
 .post h2 { font-size: clamp(1.4rem, 2.4vw, 1.8rem); }
 .post p, .post li { color: var(--text-muted); }
@@ -321,14 +321,15 @@ section { padding: clamp(3.5rem, 8vw, 6rem) 0; }
   border-radius: var(--radius-sm); overflow: hidden; background: #fff; border: 1px solid var(--border);
   position: sticky; top: 88px;
 }
-.embed iframe { width: 100%; border: 0; display: block; }
+/* Facebook draws each post at a fixed 350px; main.js scales it down on narrower phones */
+.embed iframe { width: 350px; max-width: none; border: 0; display: block; transform-origin: 0 0; }
 .embed-fallback { padding: .6rem .9rem; font-size: .85rem; background: var(--bg-alt); border-top: 1px solid var(--border); }
 .internships { display: grid; gap: .75rem; margin: 1.25rem 0; }
 .internship { display: block; padding: 1rem 1.1rem; border-radius: var(--radius-sm); border: 1px solid var(--border); text-decoration: none; background: var(--bg-alt); }
 .internship:hover { border-color: var(--accent); }
 .internship b { color: var(--text); display: block; }
 .internship span { color: var(--text-muted); font-size: .93rem; }
-@media (max-width: 960px) { .post { grid-template-columns: 1fr; } .embed { position: static; max-width: 500px; } }
+@media (max-width: 960px) { .post { grid-template-columns: minmax(0, 1fr); } .embed { position: static; width: 100%; max-width: 352px; } }
 
 /* ---------- Contact / footer ---------- */
 .contact {

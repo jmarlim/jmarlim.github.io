@@ -126,6 +126,20 @@
     revealEls.forEach((el) => el.classList.add("in"));
   }
 
+  /* ---------- Facebook embeds: scale to fit narrow phones ---------- */
+  const embeds = document.querySelectorAll(".embed");
+  if (embeds.length) {
+    const fitEmbeds = () => embeds.forEach((box) => {
+      const frame = box.querySelector("iframe");
+      if (!frame) return;
+      const scale = Math.min(1, box.clientWidth / 350);
+      frame.style.transform = scale < 1 ? "scale(" + scale + ")" : "";
+      frame.style.marginBottom = scale < 1 ? -frame.offsetHeight * (1 - scale) + "px" : "";
+    });
+    fitEmbeds();
+    window.addEventListener("resize", fitEmbeds);
+  }
+
   /* ---------- Footer year ---------- */
   document.querySelectorAll("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
 })();
